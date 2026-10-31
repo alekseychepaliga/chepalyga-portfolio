@@ -413,3 +413,21 @@ const translations={en:{write:'instant Telegram',years:'YEARS<br>OF EXPERIENCE',
    requestAnimationFrame(frame);
  },{threshold:.25});observer.observe(el);
 })();
+
+/* v70: measure pill geometry instead of relying on viewport breakpoints. */
+(() => {
+  const group=document.querySelector('.work-intro-left .tags');
+  const column=document.querySelector('.work-intro-left');
+  if(!group||!column||!('ResizeObserver' in window))return;
+  const fit=()=>{
+    if(window.innerWidth<=760){group.style.removeProperty('--pill-fit-scale');return;}
+    const pills=[...group.children];
+    const naturalRight=Math.max(540,...pills.map(p=>p.offsetLeft+p.offsetWidth+26));
+    const available=Math.max(1,column.clientWidth-60);
+    group.style.setProperty('--pill-fit-scale',String(Math.min(1,available/naturalRight)));
+  };
+  new ResizeObserver(fit).observe(column);
+  window.addEventListener('load',fit,{once:true});
+  document.fonts?.ready.then(fit);
+  fit();
+})();
