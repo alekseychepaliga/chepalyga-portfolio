@@ -742,3 +742,24 @@ body{overflow-x:clip}
   .status-light{animation:none!important}
   .work-intro.is-visible .tags:hover > span{transition:none!important}
 }
+
+/* v68: finished drop animation uses fill-mode:both and owns transform.
+   Release that animation on hover so the separation transform can run. */
+@media (hover:hover) and (pointer:fine) and (min-width:761px){
+  .work-intro.is-visible .tags.is-dropping:hover > span{
+    animation:none!important;
+    opacity:1!important;
+    transform:translate3d(var(--hover-x,0px),var(--hover-y,0px),0) rotate(var(--tag-angle,-10deg)) scale(1)!important;
+    transition:transform 520ms cubic-bezier(.2,.8,.2,1)!important;
+    transition-delay:0ms!important;
+  }
+  .work-intro.is-visible .tags.is-dropping:not(:hover) > span{
+    transition:transform 520ms cubic-bezier(.2,.8,.2,1);
+  }
+}
+@keyframes status-breathe-balanced{
+  0%,100%{filter:brightness(.88);box-shadow:0 2px 8px rgba(90,160,45,.3)}
+  50%{filter:brightness(1.35);box-shadow:0 2px 16px rgba(122,224,50,.6),0 0 9px rgba(122,224,50,.3)}
+}
+.status-light{animation:status-breathe-balanced 3.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.status-light{animation:none!important}}
