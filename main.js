@@ -431,3 +431,16 @@ const translations={en:{write:'instant Telegram',years:'YEARS<br>OF EXPERIENCE',
   document.fonts?.ready.then(fit);
   fit();
 })();
+
+/* v71: mark the initial pill cascade complete so pointer leave cannot restart it. */
+(() => {
+  const group=document.querySelector('.work-intro .tags');
+  if(!group)return;
+  const last=group.lastElementChild;
+  if(!last)return;
+  last.addEventListener('animationend',event=>{
+    if(event.target===last && event.animationName==='service-pill-drop'){
+      group.classList.add('is-settled');
+    }
+  });
+})();
