@@ -704,3 +704,41 @@ body{overflow-x:clip}
   .work-intro-left h2{font-size:clamp(11px,1.5vw,16px);}
   .work-intro-left h2 .scroll-arrow-icon{flex-shrink:0;}
 }
+
+/* v67: restrained hover separation and more legible ambient signals. */
+@media (hover:hover) and (pointer:fine) and (min-width:761px){
+  .work-intro .tags.is-visible > span,
+  .work-intro.is-visible .tags > span{
+    transition:transform 950ms cubic-bezier(.2,1.13,.26,1),opacity 210ms ease;
+    transition-delay:var(--tag-delay,0ms);
+  }
+  .work-intro.is-visible .tags:hover > span{
+    transition:transform 520ms cubic-bezier(.2,.8,.2,1),opacity 210ms ease;
+    transition-delay:0ms;
+    transform:translate3d(var(--hover-x,0px),var(--hover-y,0px),0) rotate(var(--tag-angle,-10deg)) scale(1);
+  }
+  .work-intro .tags > span:nth-child(1){--hover-x:-16px;--hover-y:-15px}
+  .work-intro .tags > span:nth-child(2){--hover-x:5px;--hover-y:-23px}
+  .work-intro .tags > span:nth-child(3){--hover-x:-22px;--hover-y:5px}
+  .work-intro .tags > span:nth-child(4){--hover-x:19px;--hover-y:-8px}
+  .work-intro .tags > span:nth-child(5){--hover-x:-8px;--hover-y:21px}
+  .work-intro .tags > span:nth-child(6){--hover-x:24px;--hover-y:20px}
+}
+/* The ring is baked into the supplied SVG: breathe the SVG itself. */
+@keyframes exact-arrow-breathe-wide{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.78;transform:scale(1.09)}
+}
+.work-intro-left h2 .scroll-arrow-icon .scroll-arrow-art{
+  animation:exact-arrow-breathe-wide 2.8s ease-in-out infinite!important;
+}
+@keyframes status-breathe-strong{
+  0%,100%{filter:brightness(.55);box-shadow:0 2px 5px rgba(90,160,45,.18)}
+  50%{filter:brightness(1.55);box-shadow:0 2px 18px rgba(122,224,50,.75),0 0 12px rgba(122,224,50,.45)}
+}
+.status-light{animation:status-breathe-strong 3.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){
+  .work-intro-left h2 .scroll-arrow-icon .scroll-arrow-art,
+  .status-light{animation:none!important}
+  .work-intro.is-visible .tags:hover > span{transition:none!important}
+}
