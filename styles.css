@@ -627,3 +627,25 @@ body{overflow-x:clip}
 /* Footer social names: understated underline on hover, keyboard focus and touch. */
 .contact-footer .social-placeholders>span{cursor:pointer;text-decoration:none;text-underline-offset:4px;text-decoration-thickness:1px}
 .contact-footer .social-placeholders>span:hover,.contact-footer .social-placeholders>span:focus-visible,.contact-footer .social-placeholders>span:active{text-decoration:underline}
+
+/* MVP: keep the portrait as an unobstructed safe zone at every desktop width. */
+@media (min-width:761px){
+  .work-intro{grid-template-columns:minmax(0,30%) minmax(0,35%) minmax(0,35%);}
+  .work-intro-left{container-type:inline-size;min-width:0;}
+  .work-intro-left .tags{
+    width:440px;max-width:none;
+    transform:scale(clamp(.3, 0.13cqw, 1));
+    transform-origin:left bottom;
+  }
+  .work-intro-right{
+    min-width:0;
+    padding-left:clamp(20px,2.5vw,44px);
+    padding-right:clamp(8px,1vw,20px);
+  }
+  .work-intro-right p{
+    width:100%;max-width:100%;
+    overflow-wrap:break-word;word-break:normal;
+    font-size:clamp(12px,1.15vw,17px);
+  }
+  .portrait-scroll{min-width:0;isolation:isolate;}
+}
