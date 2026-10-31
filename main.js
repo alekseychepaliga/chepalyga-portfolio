@@ -1,5 +1,5 @@
 const menuButton=document.querySelector('.menu-button');const mobileMenu=document.querySelector('.mobile-menu');menuButton.addEventListener('click',()=>{const isOpen=menuButton.getAttribute('aria-expanded')==='true';menuButton.setAttribute('aria-expanded',String(!isOpen));mobileMenu.hidden=isOpen;menuButton.setAttribute('aria-label',isOpen?'Open menu':'Close menu')});mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mobileMenu.hidden=true;menuButton.setAttribute('aria-expanded','false')}));
-const translations={en:{write:'Instant contact',years:'YEARS<br>OF EXPERIENCE',statement:'CREATING VISUAL IDENTITIES, DIGITAL EXPERIENCES AND CREATIVE SYSTEMS THAT COMBINE CLARITY WITH CHARACTER.',available:'AVAILABLE<br>NOW',selected:'SELECTED WORKS',bio:'Hi, I’m Oleksiy — a graphic and web designer. I’ve been doing this for 15 years — and I truly love it.'},uk:{write:'Instant contact',years:'РОКІВ<br>ДОСВІДУ',statement:'СТВОРЮЮ ВІЗУАЛЬНІ ІДЕНТИЧНОСТІ, ЦИФРОВИЙ ДОСВІД І КРЕАТИВНІ СИСТЕМИ, ЩО ПОЄДНУЮТЬ ЯСНІСТЬ І ХАРАКТЕР.',available:'ВІДКРИТИЙ<br>ДО ПРОЄКТІВ',selected:'ВИБРАНІ РОБОТИ',bio:'Привіт, я Олексій — графічний і вебдизайнер. Займаюся дизайном уже 15 років і щиро люблю свою справу.'}};document.querySelectorAll('[data-lang]').forEach(button=>button.addEventListener('click',()=>{const lang=button.dataset.lang;document.documentElement.lang=lang==='uk'?'uk':'en';document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));document.querySelectorAll('[data-i18n]').forEach(node=>{node.innerHTML=translations[lang][node.dataset.i18n]})}));
+const translations={en:{write:'Instant contact',years:'YEARS<br>OF EXPERIENCE',statement:'CREATING VISUAL IDENTITIES, DIGITAL EXPERIENCES AND CREATIVE SYSTEMS THAT COMBINE CLARITY WITH CHARACTER.',available:'AVAILABLE<br>NOW',selected:'SELECTED WORKS',bio:'Hi, I’m Oleksiy — a graphic and web designer. I’ve been doing this for 15 years — and I truly love it.'},uk:{write:'Швидкий зв’язок',years:'РОКІВ<br>ДОСВІДУ',statement:'СТВОРЮЮ ВІЗУАЛЬНІ ІДЕНТИЧНОСТІ, ЦИФРОВИЙ ДОСВІД І КРЕАТИВНІ СИСТЕМИ, ЩО ПОЄДНУЮТЬ ЯСНІСТЬ І ХАРАКТЕР.',available:'ВІДКРИТИЙ<br>ДО ПРОЄКТІВ',selected:'ВИБРАНІ РОБОТИ',bio:'Привіт, я Олексій — графічний і вебдизайнер. Займаюся дизайном уже 15 років і щиро люблю свою справу.'}};
 
 
 // Scroll-scrubbed portrait: zero autoplay, frame advances only when page scrolls.
@@ -61,6 +61,18 @@ const translations={en:{write:'Instant contact',years:'YEARS<br>OF EXPERIENCE',s
   const title = document.querySelector('.scramble-title');
   if (!title) return;
   const lines = [...title.querySelectorAll('.scramble-line')];
+  const phrasesEnglish = [
+    ['YOU THINK IT /', 'I DESIGN IT /'],
+    ['making dsgn /', 'since 2011 /'],
+    ['on my own /', 'zero bullshit /'],
+    ['Your favorite /', 'designer /']
+  ];
+  const phrasesUkrainian = [
+    ['ТИ УЯВЛЯЄШ /', 'Я СТВОРЮЮ /'],
+    ['РОБЛЮ ДИЗАЙН /', 'З 2011 РОКУ /'],
+    ['САМ СОБІ /', 'БЕЗ БУЛШІТУ /'],
+    ['ТВІЙ УЛЮБЛЕНИЙ /', 'ДИЗАЙНЕР /']
+  ];
   const phrases = [
     ['YOU THINK IT /', 'I DESIGN IT /'],
     ['making dsgn /', 'since 2011 /'],
@@ -73,6 +85,7 @@ const translations={en:{write:'Instant contact',years:'YEARS<br>OF EXPERIENCE',s
   let animationId = 0;
   const progressBar = document.querySelector('.section-rule');
 
+  const currentPair=()=>document.documentElement.lang==='uk'?phrasesUkrainian[index]:phrasesEnglish[index];
   const show = (pair) => {
     title.setAttribute('aria-label', pair.join(' '));
     lines.forEach((el, i) => { el.textContent = pair[i].toUpperCase(); });
@@ -103,12 +116,13 @@ const translations={en:{write:'Instant contact',years:'YEARS<br>OF EXPERIENCE',s
     };
     animationId = requestAnimationFrame(render);
   };
-  setTimeout(() => scramble(phrases[0]), 720);
+  setTimeout(() => scramble(currentPair()), 720);
+  document.addEventListener('portfolio-language-change',()=>scramble(currentPair()));
   setInterval(() => {
     if (document.hidden) return;
     index = (index + 1) % phrases.length;
     if (progressBar) progressBar.dataset.slide = String(index);
-    scramble(phrases[index]);
+    scramble(currentPair());
   }, 4850);
 })();
 
@@ -394,7 +408,9 @@ const translations={en:{write:'Instant contact',years:'YEARS<br>OF EXPERIENCE',s
 // v59: reveal the About headline with the same cipher-like character effect as hero.
 (() => {
  const el=document.querySelector('.about-scramble');if(!el)return;
- const original='Design with purpose.';
+ const originalEnglish='Design with purpose.';
+ const originalUkrainian='Дизайн зі змістом.';
+ const original=document.documentElement.lang==='uk'?originalUkrainian:originalEnglish;
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%&*';
  let played=false;
