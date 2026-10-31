@@ -410,7 +410,8 @@ const translations={en:{write:'Instant contact',years:'YEARS<br>OF EXPERIENCE',s
  const el=document.querySelector('.about-scramble');if(!el)return;
  const originalEnglish='Design with purpose.';
  const originalUkrainian='Дизайн зі змістом.';
- const original=document.documentElement.lang==='uk'?originalUkrainian:originalEnglish;
+ let original=document.documentElement.lang==='uk'?originalUkrainian:originalEnglish;
+ document.addEventListener('portfolio-language-change',()=>{original=document.documentElement.lang==='uk'?originalUkrainian:originalEnglish;el.textContent=original;el.setAttribute('aria-label',original);});
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%&*';
  let played=false;
