@@ -649,3 +649,58 @@ body{overflow-x:clip}
   }
   .portrait-scroll{min-width:0;isolation:isolate;}
 }
+
+/* v66: enforce the actual grid tracks. A portrait min-height plus 1:1 aspect
+   ratio previously forced its grid item wider than the 35% center track. */
+@media (min-width:761px){
+  .work-intro{
+    display:grid;
+    grid-template-columns:minmax(0,30fr) minmax(0,35fr) minmax(0,35fr);
+    align-items:stretch;
+  }
+  .work-intro>.portrait-scroll{
+    width:100%;
+    min-width:0;
+    min-height:0;
+    height:auto;
+    aspect-ratio:1 / 1;
+    align-self:start;
+    overflow:hidden;
+  }
+  .work-intro>.work-intro-left{
+    min-width:0;
+    overflow:hidden;
+  }
+  .work-intro>.work-intro-right{
+    min-width:0;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+  }
+  .work-intro>.work-intro-right p{
+    position:relative;
+    width:100%;
+    max-width:100%;
+    margin:0;
+    overflow-wrap:normal;
+    word-break:normal;
+  }
+  .work-intro-left .tags{
+    width:440px;
+    max-width:none;
+    transform:scale(.68);
+    transform-origin:left bottom;
+  }
+}
+@media (min-width:1200px){
+  .work-intro-left .tags{transform:scale(.82);}
+}
+@media (min-width:1550px){
+  .work-intro-left .tags{transform:scale(1);}
+}
+@media (min-width:761px) and (max-width:950px){
+  .work-intro-left .tags{transform:scale(.49);}
+  .work-intro-left h2{font-size:clamp(11px,1.5vw,16px);}
+  .work-intro-left h2 .scroll-arrow-icon{flex-shrink:0;}
+}
