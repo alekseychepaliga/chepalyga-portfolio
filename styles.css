@@ -763,3 +763,30 @@ body{overflow-x:clip}
 }
 .status-light{animation:status-breathe-balanced 3.8s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.status-light{animation:none!important}}
+
+/* v69: move the pill cluster inward and reserve room for its hover spread.
+   Keep clipping at the portrait boundary rather than allowing overlap. */
+@media (min-width:761px){
+  .work-intro-left .tags{
+    left:clamp(14px,1.4vw,22px);
+    transform:scale(.48);
+    transform-origin:left bottom;
+  }
+}
+@media (min-width:1050px){
+  .work-intro-left .tags{transform:scale(.57)}
+}
+@media (min-width:1200px){
+  .work-intro-left .tags{transform:scale(.63)}
+}
+@media (min-width:1400px){
+  .work-intro-left .tags{transform:scale(.74)}
+}
+@media (min-width:1550px){
+  .work-intro-left .tags{transform:scale(.82)}
+}
+/* Raise the minimum brightness by ten percentage points. */
+@keyframes status-breathe-balanced{
+  0%,100%{filter:brightness(.98);box-shadow:0 2px 8px rgba(90,160,45,.3)}
+  50%{filter:brightness(1.35);box-shadow:0 2px 16px rgba(122,224,50,.6),0 0 9px rgba(122,224,50,.3)}
+}
