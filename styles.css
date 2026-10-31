@@ -790,3 +790,15 @@ body{overflow-x:clip}
   0%,100%{filter:brightness(.98);box-shadow:0 2px 8px rgba(90,160,45,.3)}
   50%{filter:brightness(1.35);box-shadow:0 2px 16px rgba(122,224,50,.6),0 0 9px rgba(122,224,50,.3)}
 }
+
+/* v70: the cluster fits its real column width, including hover clearance. */
+@media (min-width:761px){
+  .work-intro>.work-intro-left{overflow:hidden}
+  .work-intro-left .tags{
+    left:30px!important;
+    width:540px!important;
+    max-width:none!important;
+    transform:scale(var(--pill-fit-scale,.6))!important;
+    transform-origin:left bottom!important;
+  }
+}
