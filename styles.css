@@ -822,3 +822,19 @@ body{overflow-x:clip}
 /* MVP projects: show original preview colors at all times. */
 .project-card--featured .project-image{filter:none!important}
 @media(hover:hover) and (pointer:fine){.project-card--featured:hover .project-image{filter:none!important}}
+
+/* Unified project caption inset: identical left and bottom spacing across card widths. */
+.projects-grid .project-card .project-details{
+  left:32px!important;
+  right:32px!important;
+  bottom:32px!important;
+  text-align:left;
+}
+.projects-grid .project-card .project-tags{justify-content:flex-start}
+@media(max-width:760px){
+  .projects-grid .project-card .project-details{
+    left:20px!important;
+    right:20px!important;
+    bottom:20px!important;
+  }
+}
