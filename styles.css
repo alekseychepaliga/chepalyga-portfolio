@@ -869,3 +869,6 @@ body{overflow-x:clip}
 
 /* Keep project count upright on hover, overriding generic link span hover rules. */
 .all-works-link:hover span.all-works-count,.all-works-link:focus-visible span.all-works-count{transform:none!important;rotate:none!important}
+
+/* Match project counter typography to VIEW ALL WORKS label. */
+.all-works-link span.all-works-count{font-family:inherit;font-size:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit}
