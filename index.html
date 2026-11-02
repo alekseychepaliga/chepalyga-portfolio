@@ -71,7 +71,7 @@
           </article>
           <article class="project-card project-card--half project-card--featured " aria-label="ABSOLEM branding and packaging project"><img class="project-image" src="absolem.png" alt="ABSOLEM pistachio cream packaging on a black background" loading="lazy"><div class="project-details"><h3>Absolem</h3><div class="project-tags"><span>Logo</span><span>Branding</span><span>Packaging</span><span>Adverts</span></div></div></article>
         </div>
-        <a class="all-works-link" href="portfolio.html">VIEW ALL WORKS <span aria-hidden="true">↗</span></a>
+        <a class="all-works-link" href="portfolio.html">VIEW ALL WORKS <span class="all-works-count" data-project-count aria-label="Total projects">[ 08 ]</span> <span aria-hidden="true">↗</span></a>
       </section>
       <section class="services-section" id="services" aria-label="Services"><div class="services-heading"><span class="section-label services-label">[ 03 ]  SERVICES</span></div><div class="services-grid"><article class="service-item"><div class="service-index">01</div><h3><span class="service-title-line">Graphic</span><span class="service-title-line">Design</span></h3><p>Brand Identity<br>Packaging Design<br>Print & Merchandise<br>Social Media Design</p></article><article class="service-item"><div class="service-index">02</div><h3><span class="service-title-line">Web</span><span class="service-title-line">Design</span></h3><p>Landing Pages<br>Promo Websites<br>UI/UX Design<br>No-Code Development</p></article><article class="service-item"><div class="service-index">03</div><h3><span class="service-title-line">Adwerts</span><span class="service-title-line">Solutions</span></h3><p>Creative Campaigns<br>Key Visuals<br>Digital Advertising<br>Campaign Concepts</p></article><article class="service-item"><div class="service-index">04</div><h3><span class="service-title-line">Creative</span><span class="service-title-line">Direction</span></h3><p>Creative Concepts<br>Art Direction<br>Visual Storytelling<br>Concept Presentations</p></article></div></section>
 
@@ -138,5 +138,20 @@
       </section>
     </main>
   </div>
-</body>
+<script>
+(() => {
+  const counters = document.querySelectorAll('[data-project-count]');
+  if (!counters.length) return;
+  const countProjects = (doc) => doc.querySelectorAll('.projects-grid .project-card:not(.project-card--placeholder)').length;
+  const render = (count) => {
+    const value = String(count).padStart(2, '0');
+    counters.forEach(el => { el.textContent = '[ ' + value + ' ]'; });
+  };
+  render(countProjects(document));
+  fetch('portfolio.html', { cache: 'no-store' })
+    .then(response => { if (!response.ok) throw new Error('Portfolio unavailable'); return response.text(); })
+    .then(html => render(countProjects(new DOMParser().parseFromString(html, 'text/html'))))
+    .catch(() => {});
+})();
+</script></body>
 </html>
