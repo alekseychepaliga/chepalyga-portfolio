@@ -20,6 +20,21 @@
           </article>
           <article class="project-card project-card--half project-card--featured " aria-label="ABSOLEM branding and packaging project"><img class="project-image" src="absolem.png" alt="ABSOLEM pistachio cream packaging on a black background" loading="lazy"><div class="project-details"><h3>Absolem</h3><div class="project-tags"><span>Logo</span><span>Branding</span><span>Packaging</span><span>Adverts</span></div></div></article>
         </div>
-        <a class="all-works-link" href="portfolio.html">VIEW ALL WORKS <span aria-hidden="true">↗</span></a>
+        <a class="all-works-link" href="portfolio.html">VIEW ALL WORKS <span class="all-works-count" data-project-count aria-label="Total projects">[ 08 ]</span> <span aria-hidden="true">↗</span></a>
       
-      <section class="services-section" id="services" aria-labelledby="services-heading"><div class="services-heading"><span class="section-label services-label">[ 03 ]  SERVICES</span><span class="services-kicker">WHAT I DO</span></div><div class="services-grid"><article class="service-item"><div class="service-index">01</div><h3>Brand<br>Identity</h3><p>Logo Design<br>Visual Identity<br>Brand Guidelines<br>Packaging</p></article><article class="service-item"><div class="service-index">02</div><h3>Art<br>Direction</h3><p>Creative Concept<br>Campaigns<br>Key Visuals<br>Content Direction</p></article><article class="service-item"><div class="service-index">03</div><h3>Digital<br>Design</h3><p>Web Design<br>UI/UX Concepts<br>Landing Pages<br>Interfaces</p></article><article class="service-item"><div class="service-index">04</div><h3>Visual<br>Systems</h3><p>Design Systems<br>Templates<br>Presentation Design<br>Graphic Assets</p></article></div></section></main></div><script src="cursor.js" defer></script><script src="translations.js" defer></script></body></html>
+      <section class="services-section" id="services" aria-labelledby="services-heading"><div class="services-heading"><span class="section-label services-label">[ 03 ]  SERVICES</span></div><div class="services-grid"><article class="service-item"><div class="service-index">01</div><h3>Brand<br>Identity</h3><p>Logo Design<br>Visual Identity<br>Brand Guidelines<br>Packaging</p></article><article class="service-item"><div class="service-index">02</div><h3>Art<br>Direction</h3><p>Creative Concept<br>Campaigns<br>Key Visuals<br>Content Direction</p></article><article class="service-item"><div class="service-index">03</div><h3>Digital<br>Design</h3><p>Web Design<br>UI/UX Concepts<br>Landing Pages<br>Interfaces</p></article><article class="service-item"><div class="service-index">04</div><h3>Visual<br>Systems</h3><p>Design Systems<br>Templates<br>Presentation Design<br>Graphic Assets</p></article></div></section></main></div><script src="cursor.js" defer></script><script src="translations.js" defer></script><script>
+(() => {
+  const counters = document.querySelectorAll('[data-project-count]');
+  if (!counters.length) return;
+  const countProjects = (doc) => doc.querySelectorAll('.projects-grid .project-card:not(.project-card--placeholder)').length;
+  const render = (count) => {
+    const value = String(count).padStart(2, '0');
+    counters.forEach(el => { el.textContent = '[ ' + value + ' ]'; });
+  };
+  render(countProjects(document));
+  fetch('portfolio.html', { cache: 'no-store' })
+    .then(response => { if (!response.ok) throw new Error('Portfolio unavailable'); return response.text(); })
+    .then(html => render(countProjects(new DOMParser().parseFromString(html, 'text/html'))))
+    .catch(() => {});
+})();
+</script></body></html>
