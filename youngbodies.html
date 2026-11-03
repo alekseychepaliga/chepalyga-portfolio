@@ -42,7 +42,7 @@
 <section class="contact-section" id="contact" aria-labelledby="contact-title">
         <div class="contact-inner">
           <div class="editorial-label">[ 06 ]  LET'S WORK TOGETHER</div>
-          <div class="contact-video-placeholder" aria-hidden="true"><video class="contact-decorative-video" muted loop playsinline preload="metadata" disablepictureinpicture><source src="contact-decorative.mp4" type="video/mp4"></video></div>
+          <div class="contact-video-placeholder" aria-hidden="true"><video class="contact-decorative-video" autoplay muted loop playsinline preload="metadata" disablepictureinpicture><source src="contact-decorative.mp4" type="video/mp4"></video></div>
           <div class="contact-main">
             <h2 id="contact-title">Let's create<br>something great.</h2>
             <div class="contact-intro"><p>Have a project in mind or just want to say hi?<br>I'm always open to new opportunities and interesting collaborations.</p><a href="mailto:hello@portfolio.design">GET IN TOUCH <span aria-hidden="true">↗</span></a></div>
@@ -57,5 +57,23 @@
 </main></div>
 <script>
 (() => {const button=document.querySelector('.menu-button'),menu=document.querySelector('.mobile-menu');if(!button||!menu)return;button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')==='true';button.setAttribute('aria-expanded',String(!open));button.setAttribute('aria-label',open?'Open menu':'Close menu');menu.hidden=open;});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.hidden=true;button.setAttribute('aria-expanded','false');}));})();
+</script>
+<script>
+/* Play the shared contact-section background loop while visible. */
+(() => {
+ const video=document.querySelector('.contact-decorative-video');
+ if(!video)return;
+ video.muted=true;
+ video.loop=true;
+ video.playsInline=true;
+ video.playbackRate=0.5;
+ const play=()=>{const attempt=video.play();if(attempt&&typeof attempt.catch==='function')attempt.catch(()=>{});};
+ if(!('IntersectionObserver' in window)){play();return;}
+ const observer=new IntersectionObserver(entries=>{
+  if(entries[0]?.isIntersecting)play();
+  else video.pause();
+ },{threshold:0.01});
+ observer.observe(video);
+})();
 </script>
 </body></html>
