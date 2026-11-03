@@ -60,4 +60,4 @@
  window.addEventListener('blur',hide);
  mq.addEventListener('change',()=>{if(!mq.matches){cancelAnimationFrame(raf);document.documentElement.classList.remove('has-custom-cursor');cursor.remove();echoes.forEach(e=>e.remove())}});
  raf=requestAnimationFrame(render);
-})()
+})();
