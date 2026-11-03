@@ -1021,3 +1021,8 @@ body{overflow-x:clip}
 .case-page .case-made-for-link[href]:hover{opacity:.65}
 .case-page .case-made-for-link:not([href]){opacity:.45;text-decoration:none}
 @media(max-width:760px){.case-page .case-made-for{padding:56px 16px 24px}}
+
+/* Ensure Made For is centered within the full case width on every viewport. */
+.case-page .case-made-for{box-sizing:border-box;width:100%;margin-inline:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.case-page .case-made-for>.case-made-for-label,.case-page .case-made-for>.case-made-for-logo,.case-page .case-made-for>.case-made-for-link{align-self:center;margin-left:auto;margin-right:auto;text-align:center}
+.case-page .case-made-for>.case-made-for-logo{flex:0 0 45px;width:240px;max-width:100%;display:flex;align-items:center;justify-content:center}
