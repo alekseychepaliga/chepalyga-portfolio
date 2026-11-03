@@ -936,3 +936,11 @@ body{overflow-x:clip}
 .projects-grid .project-card>.case-card-link>.project-details{position:absolute;z-index:5;color:#fff}
 .projects-grid .project-card>.case-card-link>.project-details h3{color:#fff}
 .projects-grid .project-card>.case-card-link>.project-details .project-tags span{color:#fff;border-color:rgba(255,255,255,.65)}
+
+/* Restore bottom dark gradient inside linked cards, below text and badges. */
+.projects-grid .project-card--featured>.case-card-link::after{
+ content:"";position:absolute;inset:25% 0 0;
+ background:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.14) 30%,rgba(0,0,0,.83) 100%);
+ z-index:2;pointer-events:none;
+}
+.projects-grid .project-card--featured>.case-card-link>.project-details{z-index:3}
