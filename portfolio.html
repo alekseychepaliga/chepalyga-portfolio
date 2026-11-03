@@ -1,4 +1,15 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>All Works — Oleksiy Chepalyga</title><link rel="icon" type="image/svg+xml" href="fav_chepa.svg" /><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head><body class="all-works-page"><div class="site-shell"><header class="header"><a class="identity" href="index.html"><strong>Oleksiy Chepalyga</strong><span>&nbsp;Portfolio</span></a><div class="language" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">En</button><span>/</span><button type="button" data-lang="uk" aria-pressed="false">Ukr</button></div><nav class="desktop-nav"><a href="index.html#about">About</a><a href="index.html#work" class="is-current">Work</a><a href="index.html#services">Services</a></nav></header><main><section class="projects"><div class="section-label">[ ALL WORKS ]</div><h1 style="font-size:clamp(50px,9vw,130px);margin:35px 0 60px">ALL WORKS /</h1><div class="projects-grid">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>All Works — Oleksiy Chepalyga</title><link rel="icon" type="image/svg+xml" href="fav_chepa.svg" /><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head><body class="all-works-page"><div class="site-shell"><header class="header" id="top">
+      <a href="index.html#about" class="identity"><strong>Oleksiy Chepalyga</strong><span>&nbsp;Portfolio</span></a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="index.html#about">About</a><a href="index.html#work" class="is-current">Work</a><a href="index.html#services">Services</a><a href="index.html#history">History</a><a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="language" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">En</button><span>/</span><button type="button" data-lang="uk" aria-pressed="false">Ukr</button></div>
+      <a class="header-cta" href="#contact"><span class="telegram-icon" aria-hidden="true"><img src="TG_black.svg" alt=""></span><span data-i18n="write">Instant contact</span></a>
+      <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+    </header>
+<nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
+      <a href="index.html#about">About</a><a href="index.html#work">Work</a><a href="index.html#services">Services</a><a href="index.html#history">History</a><a href="index.html#contact">Contact</a>
+    </nav><main><section class="projects"><div class="section-label">[ ALL WORKS ]</div><h1 style="font-size:clamp(50px,9vw,130px);margin:35px 0 60px">ALL WORKS /</h1><div class="projects-grid">
           <article class="project-card project-card--wide project-card--featured" aria-label="Youngbodies branding project">
             <img class="project-image" src="youngbodies-preview.webp" alt="Youngbodies — branded metal water bottle" loading="lazy">
             
@@ -79,5 +90,12 @@
     if (entries.some(entry => entry.isIntersecting)) reveal();
   }, { rootMargin: '500px 0px' });
   observer.observe(sentinel);
+})();
+</script><script>
+(() => {
+ const button=document.querySelector('.menu-button'),menu=document.querySelector('.mobile-menu');
+ if(!button||!menu)return;
+ button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')==='true';button.setAttribute('aria-expanded',String(!open));button.setAttribute('aria-label',open?'Open menu':'Close menu');menu.hidden=open;});
+ menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.hidden=true;button.setAttribute('aria-expanded','false');}));
 })();
 </script></body></html>
