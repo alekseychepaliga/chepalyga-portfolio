@@ -930,3 +930,9 @@ body{overflow-x:clip}
 .case-page .case-media--split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .case-page .case-gallery--flush .case-media--split{gap:0}
 @media(max-width:600px){.case-page .case-media--split{grid-template-columns:1fr}}
+
+/* Linked cards: keep titles and badges above the dark gradient overlay. */
+.projects-grid .project-card>.case-card-link{position:absolute;inset:0;display:block;z-index:3;color:#fff}
+.projects-grid .project-card>.case-card-link>.project-details{position:absolute;z-index:5;color:#fff}
+.projects-grid .project-card>.case-card-link>.project-details h3{color:#fff}
+.projects-grid .project-card>.case-card-link>.project-details .project-tags span{color:#fff;border-color:rgba(255,255,255,.65)}
