@@ -967,3 +967,8 @@ body{overflow-x:clip}
 .all-works-breadcrumb{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .all-works-breadcrumb a{color:inherit;text-decoration:none;transition:opacity .2s ease}
 .all-works-breadcrumb a:hover,.all-works-breadcrumb a:focus-visible{opacity:.5}
+
+/* Breadcrumb: previous page muted, current page dark. */
+.all-works-page .all-works-breadcrumb a{color:#929292;opacity:1;transition:color .2s ease}
+.all-works-page .all-works-breadcrumb a:hover,.all-works-page .all-works-breadcrumb a:focus-visible{color:#050505;opacity:1}
+.all-works-page .all-works-breadcrumb span{color:#050505}
