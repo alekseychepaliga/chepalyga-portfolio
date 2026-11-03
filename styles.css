@@ -988,3 +988,7 @@ body{overflow-x:clip}
 .case-gallery--absolem>.case-media{margin:0}
 .case-gallery--absolem .case-media--absolem-logo{height:1000px;background:#000;display:flex;align-items:center;justify-content:center}
 .case-gallery--absolem .case-media--absolem-logo img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+
+/* Absolem: only the closing video is separated from the flush image sequence. */
+.case-page .case-gallery--absolem>.case-media--absolem-video{margin-top:20px}
+.case-page .case-gallery--absolem>.case-media--absolem-video video{display:block;width:100%;height:auto}
