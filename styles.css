@@ -919,3 +919,14 @@ body{overflow-x:clip}
 .project-card .case-card-link{position:absolute;inset:0;display:block;color:inherit;z-index:1}
 .project-card .case-card-link>.project-image{width:100%;height:100%;object-fit:cover;display:block}
 .project-card .case-card-link>.project-details{position:absolute;z-index:2;bottom:0;left:0;right:0}
+
+/* Case study media layout variants: media are never tied to listing thumbnails. */
+.case-page .case-gallery--flush{gap:0}
+.case-page .case-gallery--flush>.case-media{margin:0}
+.case-page .case-gallery--flush>.case-media img,
+.case-page .case-gallery--flush>.case-media video{display:block;width:100%;height:auto}
+.case-page .case-gallery--flush>.case-media+.case-media{margin-top:0}
+.case-page .case-media img,.case-page .case-media video{display:block;width:100%;height:auto}
+.case-page .case-media--split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.case-page .case-gallery--flush .case-media--split{gap:0}
+@media(max-width:600px){.case-page .case-media--split{grid-template-columns:1fr}}
