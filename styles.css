@@ -1000,3 +1000,7 @@ body{overflow-x:clip}
  .case-page .case-tags span{flex:0 0 auto}
  .case-page .case-meta{max-width:100%;grid-template-columns:auto minmax(0,1fr)}
 }
+
+/* Crypton case: 20px between consecutive gallery images. */
+.case-page .case-gallery--crypton{gap:20px}
+.case-page .case-gallery--crypton>.case-media{margin:0}
