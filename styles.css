@@ -886,3 +886,8 @@ body{overflow-x:clip}
  .all-works-page .projects-grid{grid-template-columns:1fr;gap:12px}
  .all-works-page .projects-grid>.project-card{grid-column:span 1;width:100%;height:auto;aspect-ratio:1.55/1}
 }
+
+/* Auto-loading portfolio grid: preserve the layout while cards wait to be revealed. */
+.all-works-page .projects-grid>.project-card[hidden]{display:none!important}
+.all-works-page .all-works-load-sentinel{height:1px;width:100%;pointer-events:none}
+.all-works-page .all-works-load-sentinel[hidden]{display:none}
