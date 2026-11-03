@@ -1011,3 +1011,13 @@ body{overflow-x:clip}
 
 /* United Barge Co: 20px spacing only before the closing video. */
 .case-page .case-gallery--flush>.case-media--barge-end{margin-top:20px}
+
+/* Shared project attribution — client/agency name and optional logo. */
+.case-page .case-made-for{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 20px 30px;gap:0}
+.case-page .case-made-for-label{font-size:16px;line-height:1.4;font-weight:500;margin:0 0 18px}
+.case-page .case-made-for-logo{width:240px;height:45px;display:flex;align-items:center;justify-content:center;margin:0 0 18px}
+.case-page .case-made-for-logo img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.case-page .case-made-for-link{font-size:16px;line-height:1.4;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.case-page .case-made-for-link[href]:hover{opacity:.65}
+.case-page .case-made-for-link:not([href]){opacity:.45;text-decoration:none}
+@media(max-width:760px){.case-page .case-made-for{padding:56px 16px 24px}}
