@@ -33,6 +33,7 @@
  <figure class="case-media"><img src="Abs_07.png" alt="Absolem branding project presentation 07" loading="lazy"></figure>
  <figure class="case-media"><img src="Abs_08.png" alt="Absolem branding project presentation 08" loading="lazy"></figure>
  <figure class="case-media"><img src="Abs_09.png" alt="Absolem branding project presentation 09" loading="lazy"></figure>
+ <figure class="case-media case-media--absolem-video"><video id="absolem-boomerang" autoplay muted playsinline preload="auto" disablepictureinpicture aria-label="Absolem project animation"><source src="absolem_video.mp4" type="video/mp4"></video></figure>
 </section>
 <div class="case-back"><a class="all-works-link" href="portfolio.html">BACK TO ALL WORKS <span aria-hidden="true">↗</span></a></div>
 <section class="contact-section" id="contact" aria-labelledby="contact-title">
@@ -70,6 +71,31 @@
   else video.pause();
  },{threshold:0.01});
  observer.observe(video);
+})();
+</script>
+
+<script>
+/* Browser-native MP4 playback does not support negative playbackRate reliably.
+   Forward plays natively; reverse is approximated with frame-by-frame seeking. */
+(() => {
+ const video=document.getElementById('absolem-boomerang');if(!video)return;
+ video.muted=true;video.defaultMuted=true;video.volume=0;video.controls=false;
+ let reversing=false,frame=0,last=0,reverseAt=0;
+ const restart=()=>{reversing=false;cancelAnimationFrame(frame);video.currentTime=0;video.play().catch(()=>{});};
+ const reverse=(now)=>{
+   if(!reversing)return;
+   if(!last)last=now;
+   const dt=Math.min((now-last)/1000,.1);last=now;
+   reverseAt=Math.max(0,reverseAt-dt);
+   if(reverseAt<=.04){restart();return;}
+   if(!video.seeking)video.currentTime=reverseAt;
+   frame=requestAnimationFrame(reverse);
+ };
+ video.addEventListener('ended',()=>{
+   video.pause();reversing=true;reverseAt=Math.max(0,video.duration-.04);last=0;
+   frame=requestAnimationFrame(reverse);
+ });
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);video.pause()}else if(reversing){last=0;frame=requestAnimationFrame(reverse)}else video.play().catch(()=>{})});
 })();
 </script>
 </body></html>
