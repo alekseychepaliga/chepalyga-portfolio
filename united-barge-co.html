@@ -22,6 +22,7 @@
 <section class="case-gallery case-gallery--flush" aria-label="United Barge Co project gallery">
  <!-- Project media are independent of card previews. Add, reorder, or remove media blocks per case. -->
  <!-- Full-bleed sequences: add class "case-gallery--flush" to this section for zero-gap media. -->
+ <figure class="case-media case-media--hero"><video id="barge-boomerang" autoplay muted playsinline preload="auto" disablepictureinpicture aria-label="United Barge Co opening video"><source src="barge_flow_flag.mp4" type="video/mp4"></video></figure>
  <div class="case-story"><span class="case-story-index">[ 01 ] &nbsp; THE PROJECT</span><div class="case-story-copy"><p>United Barge Co is a company that transports goods on barges along the Dnieper River.<br>The main company cargoes are grain crops and oils. The company asked us to develop a recognizable corporate identity to stand out from other competitors in the market.</p></div></div>
  <div class="case-media case-media--placeholder" role="img" aria-label="Project media coming soon"><span>PROJECT MEDIA / COMING SOON</span></div>
 </section>
@@ -61,6 +62,30 @@
   else video.pause();
  },{threshold:0.01});
  observer.observe(video);
+})();
+</script>
+<script>
+/* Browser-native MP4 playback does not support negative playbackRate reliably.
+   Forward plays natively; reverse is approximated with frame-by-frame seeking. */
+(() => {
+ const video=document.getElementById('barge-boomerang');if(!video)return;
+ video.muted=true;video.defaultMuted=true;video.volume=0;video.controls=false;
+ let reversing=false,frame=0,last=0,reverseAt=0;
+ const restart=()=>{reversing=false;cancelAnimationFrame(frame);video.currentTime=0;video.play().catch(()=>{});};
+ const reverse=(now)=>{
+   if(!reversing)return;
+   if(!last)last=now;
+   const dt=Math.min((now-last)/1000,.1);last=now;
+   reverseAt=Math.max(0,reverseAt-dt);
+   if(reverseAt<=.04){restart();return;}
+   if(!video.seeking)video.currentTime=reverseAt;
+   frame=requestAnimationFrame(reverse);
+ };
+ video.addEventListener('ended',()=>{
+   video.pause();reversing=true;reverseAt=Math.max(0,video.duration-.04);last=0;
+   frame=requestAnimationFrame(reverse);
+ });
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);video.pause()}else if(reversing){last=0;frame=requestAnimationFrame(reverse)}else video.play().catch(()=>{})});
 })();
 </script>
 </body></html>
