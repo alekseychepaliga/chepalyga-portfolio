@@ -972,3 +972,8 @@ body{overflow-x:clip}
 .all-works-page .all-works-breadcrumb a{color:#929292;opacity:1;transition:color .2s ease}
 .all-works-page .all-works-breadcrumb a:hover,.all-works-page .all-works-breadcrumb a:focus-visible{color:#050505;opacity:1}
 .all-works-page .all-works-breadcrumb span{color:#050505}
+
+/* Unified breadcrumb behavior across all internal project pages. */
+.case-page .case-breadcrumb a{color:#929292;opacity:1;text-decoration:none;transition:color .2s ease}
+.case-page .case-breadcrumb a:hover,.case-page .case-breadcrumb a:focus-visible{color:#050505;opacity:1}
+.case-page .case-breadcrumb>span{color:#050505}
