@@ -1008,3 +1008,6 @@ body{overflow-x:clip}
 /* Crypton final video: 700px panel with centered, 60%-size square video. */
 .case-page .case-gallery--crypton>.case-media--crypton-end{height:700px;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .case-page .case-gallery--crypton>.case-media--crypton-end video{display:block;width:60%;max-width:420px;aspect-ratio:1/1;height:auto;max-height:60%;object-fit:contain}
+
+/* United Barge Co: 20px spacing only before the closing video. */
+.case-page .case-gallery--flush>.case-media--barge-end{margin-top:20px}
