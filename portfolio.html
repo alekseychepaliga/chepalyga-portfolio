@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>All Works — Oleksiy Chepalyga</title><link rel="icon" type="image/svg+xml" href="fav_chepa.svg" /><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head><body class="all-works-page"><div class="site-shell"><header class="header"><a class="identity" href="index.html"><strong>Oleksiy Chepalyga</strong><span>&nbsp;Portfolio</span></a><div class="language" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">En</button><span>/</span><button type="button" data-lang="uk" aria-pressed="false">Ukr</button></div><nav class="desktop-nav"><a href="index.html#about">About</a><a href="index.html#work" class="is-current">Work</a><a href="index.html#services">Services</a></nav></header><main><section class="projects"><div class="section-label">[ ALL WORKS ]</div><h1 style="font-size:clamp(50px,9vw,130px);margin:35px 0 60px">SELECTED WORKS /</h1><div class="projects-grid">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>All Works — Oleksiy Chepalyga</title><link rel="icon" type="image/svg+xml" href="fav_chepa.svg" /><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head><body class="all-works-page"><div class="site-shell"><header class="header"><a class="identity" href="index.html"><strong>Oleksiy Chepalyga</strong><span>&nbsp;Portfolio</span></a><div class="language" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">En</button><span>/</span><button type="button" data-lang="uk" aria-pressed="false">Ukr</button></div><nav class="desktop-nav"><a href="index.html#about">About</a><a href="index.html#work" class="is-current">Work</a><a href="index.html#services">Services</a></nav></header><main><section class="projects"><div class="section-label">[ ALL WORKS ]</div><h1 style="font-size:clamp(50px,9vw,130px);margin:35px 0 60px">ALL WORKS /</h1><div class="projects-grid">
           <article class="project-card project-card--wide project-card--featured" aria-label="Youngbodies branding project">
             <img class="project-image" src="youngbodies-preview.webp" alt="Youngbodies — branded metal water bottle" loading="lazy">
             
@@ -20,7 +20,7 @@
           </article>
           <article class="project-card project-card--half project-card--featured " aria-label="ABSOLEM branding and packaging project"><img class="project-image" src="absolem.png" alt="ABSOLEM pistachio cream packaging on a black background" loading="lazy"><div class="project-details"><h3>Absolem</h3><div class="project-tags"><span>Logo</span><span>Branding</span><span>Packaging</span><span>Adverts</span></div></div></article>
         </div>
-        <a class="all-works-link" href="portfolio.html">VIEW ALL WORKS <span class="all-works-count" data-project-count aria-label="Total projects">[ 08 ]</span> <span aria-hidden="true">↗</span></a>
+        <div class="all-works-load-sentinel" aria-hidden="true"></div>
       
       <section class="services-section" id="services" aria-labelledby="services-heading"><div class="services-heading"><span class="section-label services-label">[ 03 ]  SERVICES</span></div><div class="services-grid"><article class="service-item"><div class="service-index">01</div><h3>Brand<br>Identity</h3><p>Logo Design<br>Visual Identity<br>Brand Guidelines<br>Packaging</p></article><article class="service-item"><div class="service-index">02</div><h3>Art<br>Direction</h3><p>Creative Concept<br>Campaigns<br>Key Visuals<br>Content Direction</p></article><article class="service-item"><div class="service-index">03</div><h3>Digital<br>Design</h3><p>Web Design<br>UI/UX Concepts<br>Landing Pages<br>Interfaces</p></article><article class="service-item"><div class="service-index">04</div><h3>Visual<br>Systems</h3><p>Design Systems<br>Templates<br>Presentation Design<br>Graphic Assets</p></article></div></section></main></div><script src="cursor.js" defer></script><script src="translations.js" defer></script><script>
 (() => {
@@ -36,5 +36,32 @@
     .then(response => { if (!response.ok) throw new Error('Portfolio unavailable'); return response.text(); })
     .then(html => render(countProjects(new DOMParser().parseFromString(html, 'text/html'))))
     .catch(() => {});
+})();
+</script><script>
+/* All Works: reveal the next cards automatically as the visitor scrolls. */
+(() => {
+  const grid = document.querySelector('.all-works-page .projects-grid');
+  const sentinel = document.querySelector('.all-works-load-sentinel');
+  if (!grid || !sentinel) return;
+  const cards = Array.from(grid.querySelectorAll(':scope > .project-card'));
+  const batchSize = 6;
+  let visible = Math.min(batchSize, cards.length);
+  cards.forEach((card, index) => { if (index >= visible) card.hidden = true; });
+  if (visible >= cards.length) { sentinel.hidden = true; return; }
+  const reveal = () => {
+    const next = Math.min(visible + batchSize, cards.length);
+    for (let i = visible; i < next; i++) cards[i].hidden = false;
+    visible = next;
+    if (visible >= cards.length) { sentinel.hidden = true; observer.disconnect(); }
+  };
+  if (!('IntersectionObserver' in window)) {
+    cards.forEach(card => { card.hidden = false; });
+    sentinel.hidden = true;
+    return;
+  }
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) reveal();
+  }, { rootMargin: '500px 0px' });
+  observer.observe(sentinel);
 })();
 </script></body></html>
