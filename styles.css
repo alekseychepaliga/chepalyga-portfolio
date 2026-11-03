@@ -891,3 +891,26 @@ body{overflow-x:clip}
 .all-works-page .projects-grid>.project-card[hidden]{display:none!important}
 .all-works-page .all-works-load-sentinel{height:1px;width:100%;pointer-events:none}
 .all-works-page .all-works-load-sentinel[hidden]{display:none}
+
+/* Individual project case page */
+.case-page .case-intro{padding-top:32px}
+.case-page .case-breadcrumb{display:flex;flex-wrap:wrap;gap:16px;font-size:11px;letter-spacing:.07em;color:#8a8a8a}
+.case-page .case-breadcrumb a:hover{color:#050505}
+.case-page .case-title-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:30px 0 22px}
+.case-page .case-title-row h1{font-size:clamp(48px,9vw,136px);line-height:.95;letter-spacing:-.075em;margin:0;font-weight:600;overflow-wrap:anywhere}
+.case-page .case-meta{display:flex;align-items:flex-end;flex-direction:column;gap:12px;padding-bottom:7px;flex-shrink:0}
+.case-page .case-year,.case-page .case-tags span{display:inline-flex;align-items:center;border:1px solid #bcbcbc;border-radius:100px;padding:8px 14px;font-size:11px;line-height:1;white-space:nowrap}
+.case-page .case-tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.case-page .case-lead{max-width:580px;font-size:clamp(16px,2vw,24px);line-height:1.4;margin:36px 0 44px}
+.case-page .case-divider{height:1px;background:#bdbdbd;margin-bottom:20px}
+.case-page .case-gallery{display:flex;flex-direction:column;gap:16px}
+.case-page .case-media{margin:0;width:100%;overflow:hidden}
+.case-page .case-media--hero img{width:100%;height:auto;display:block}
+.case-page .case-story{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:65px 0 78px}
+.case-page .case-story-index{font-size:11px;letter-spacing:.08em;color:#888}
+.case-page .case-story p{font-size:clamp(22px,3vw,42px);line-height:1.18;letter-spacing:-.04em;margin:0}
+.case-page .case-media--placeholder{aspect-ratio:16/9;background:#e7e7e7;display:grid;place-items:center}
+.case-page .case-media--placeholder span{font-size:11px;letter-spacing:.08em;color:#888}
+.case-page .case-back{padding:52px 0 90px;text-align:right;font-size:12px;font-weight:600}
+.case-page .case-back a:hover{text-decoration:underline}
+@media(max-width:760px){.case-page .case-title-row{align-items:flex-start;flex-direction:column;gap:20px}.case-page .case-meta{align-items:flex-start;flex-direction:row;flex-wrap:wrap}.case-page .case-lead{margin:24px 0 36px}.case-page .case-story{grid-template-columns:1fr;gap:24px;padding:42px 0 55px}.case-page .case-back{padding:36px 0 65px}}
