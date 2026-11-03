@@ -982,3 +982,9 @@ body{overflow-x:clip}
 .case-page .case-back{text-align:initial}
 .case-page .case-back .all-works-link{width:100%;font-size:16px;text-decoration:none}
 .case-page .case-back .all-works-link:hover,.case-page .case-back .all-works-link:focus-visible{text-decoration:none}
+
+/* Absolem: full-width black logo panel, then flush image sequence. */
+.case-gallery--absolem{gap:0}
+.case-gallery--absolem>.case-media{margin:0}
+.case-gallery--absolem .case-media--absolem-logo{height:1000px;background:#000;display:flex;align-items:center;justify-content:center}
+.case-gallery--absolem .case-media--absolem-logo img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
