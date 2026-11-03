@@ -872,3 +872,17 @@ body{overflow-x:clip}
 
 /* Match project counter typography to VIEW ALL WORKS label. */
 .all-works-link span.all-works-count{font-family:inherit;font-size:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit}
+
+/* All Projects: consistent two-column gallery, independent from home mosaic. */
+@media(min-width:761px){
+ .all-works-page .projects-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .all-works-page .projects-grid>.project-card{grid-column:span 1;height:auto;aspect-ratio:1.55/1}
+}
+@media(min-width:601px) and (max-width:760px){
+ .all-works-page .projects-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .all-works-page .projects-grid>.project-card{grid-column:span 1;height:auto;aspect-ratio:1.4/1}
+}
+@media(max-width:600px){
+ .all-works-page .projects-grid{grid-template-columns:1fr;gap:12px}
+ .all-works-page .projects-grid>.project-card{grid-column:span 1;width:100%;height:auto;aspect-ratio:1.55/1}
+}
