@@ -1004,3 +1004,7 @@ body{overflow-x:clip}
 /* Crypton case: 20px between consecutive gallery images. */
 .case-page .case-gallery--crypton{gap:20px}
 .case-page .case-gallery--crypton>.case-media{margin:0}
+
+/* Crypton final video: 700px panel with centered, 60%-size square video. */
+.case-page .case-gallery--crypton>.case-media--crypton-end{height:700px;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.case-page .case-gallery--crypton>.case-media--crypton-end video{display:block;width:60%;max-width:420px;aspect-ratio:1/1;height:auto;max-height:60%;object-fit:contain}
