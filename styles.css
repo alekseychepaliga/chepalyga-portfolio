@@ -977,3 +977,8 @@ body{overflow-x:clip}
 .case-page .case-breadcrumb a{color:#929292;opacity:1;text-decoration:none;transition:color .2s ease}
 .case-page .case-breadcrumb a:hover,.case-page .case-breadcrumb a:focus-visible{color:#050505;opacity:1}
 .case-page .case-breadcrumb>span{color:#050505}
+
+/* Case footer uses the exact wide CTA styling from the home work section. */
+.case-page .case-back{text-align:initial}
+.case-page .case-back .all-works-link{width:100%;font-size:16px;text-decoration:none}
+.case-page .case-back .all-works-link:hover,.case-page .case-back .all-works-link:focus-visible{text-decoration:none}
