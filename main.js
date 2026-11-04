@@ -461,3 +461,43 @@ const translations={en:{write:'Instant contact',years:'YEARS<br>OF EXPERIENCE',s
     }
   });
 })();
+
+/* About stats: daily experience count and playful never-counted project counter. */
+(() => {
+ const days=document.getElementById('experience-days');
+ const projects=document.getElementById('project-random-count');
+ if(!days&&!projects)return;
+ // 5478 days on 2026-11-04; UTC calendar dates avoid DST drift.
+ const baseline=Date.UTC(2026,10,4),dayMs=86400000;
+ const updateDays=()=>{
+  if(!days)return;
+  const now=new Date();
+  const today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  days.textContent=String(5478+Math.floor((today-baseline)/dayMs));
+ };
+ updateDays();
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateDays()});
+ window.addEventListener('focus',updateDays);
+ if(!projects)return;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let value=350,direction=1,last=0,hold=0,raf=0,visible=false;
+ const animate=now=>{
+  if(!visible||document.hidden||reduced.matches){raf=0;return;}
+  if(!last)last=now;
+  const delta=Math.min(now-last,100);last=now;
+  if(now>=hold){
+   const speed=45+Math.random()*330;
+   value+=direction*speed*delta/1000;
+   if(value>=500){value=500;direction=-1;hold=now+100+Math.random()*400;}
+   if(value<=200){value=200;direction=1;hold=now+100+Math.random()*400;}
+   projects.textContent=String(Math.round(value));
+  }
+  raf=requestAnimationFrame(animate);
+ };
+ const start=()=>{if(!visible||document.hidden||reduced.matches||raf)return;last=0;raf=requestAnimationFrame(animate)};
+ const stop=()=>{cancelAnimationFrame(raf);raf=0;last=0};
+ if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)start();else stop()},{threshold:.1}).observe(projects);
+ else{visible=true;start()}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start()});
+ reduced.addEventListener?.('change',()=>{if(reduced.matches)stop();else start()});
+})();
