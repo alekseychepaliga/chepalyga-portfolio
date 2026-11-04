@@ -1044,3 +1044,11 @@ body{overflow-x:clip}
 @media(max-width:760px){.contact-section .contact-rotating-title{font-size:clamp(30px,7.1vw,52px)}}
 @media(max-width:390px){.contact-section .contact-rotating-title{font-size:clamp(27px,7vw,33px)}}
 @media(prefers-reduced-motion:reduce){.contact-section .contact-word{transition:none;filter:none;transform:none}}
+
+/* Keep "something [word]" on one line when space permits; mobile stacks safely. */
+@media(min-width:1100px){
+ .contact-section .contact-rotating-title{font-size:clamp(38px,4.1vw,76px)}
+ .contact-section .contact-title-second{flex-direction:row;align-items:baseline;gap:.22em;white-space:nowrap}
+ .contact-section .contact-word-slot{flex:1 1 auto;width:auto;min-width:0;height:1.05em}
+ .contact-section .contact-word{font-size:inherit}
+}
