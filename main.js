@@ -480,13 +480,13 @@ const translations={en:{write:'Instant contact',years:'YEARS<br>OF EXPERIENCE',s
  window.addEventListener('focus',updateDays);
  if(!projects)return;
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
- let value=350,direction=1,last=0,hold=0,raf=0,visible=false;
+ let value=350,direction=1,last=0,hold=0,raf=0,visible=false,speed=140,nextSpeedChange=0;
  const animate=now=>{
   if(!visible||document.hidden||reduced.matches){raf=0;return;}
   if(!last)last=now;
   const delta=Math.min(now-last,100);last=now;
   if(now>=hold){
-   const speed=45+Math.random()*330;
+   if(now>=nextSpeedChange){speed=45+Math.random()*330;nextSpeedChange=now+350+Math.random()*1050;}
    value+=direction*speed*delta/1000;
    if(value>=500){value=500;direction=-1;hold=now+100+Math.random()*400;}
    if(value<=200){value=200;direction=1;hold=now+100+Math.random()*400;}
