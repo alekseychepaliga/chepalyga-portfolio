@@ -1055,3 +1055,13 @@ body{overflow-x:clip}
 
 /* Size the longest desktop phrase within the CTA text column. */
 @media(min-width:1100px){.contact-section .contact-rotating-title{font-size:clamp(34px,3.3vw,60px)}}
+
+/* Final CTA: three fixed lines; only third line scrambles, with no crossfade. */
+.contact-section .contact-rotating-title{min-width:0;width:100%;max-width:100%;overflow:visible}
+.contact-section .contact-title-second{display:flex;flex-direction:column;align-items:flex-start;white-space:normal;gap:0}
+.contact-section .contact-word-slot{display:block;position:relative;flex:none;width:100%;height:1.05em;min-width:0;overflow:visible}
+.contact-section .contact-word,.contact-section .contact-word.is-active{display:block;position:absolute;left:0;top:0;max-width:100%;opacity:1;transform:none;filter:none;transition:none;white-space:nowrap}
+@media(min-width:1100px){.contact-section .contact-rotating-title{font-size:clamp(42px,5.2vw,94px)}}
+@media(min-width:761px) and (max-width:1099px){.contact-section .contact-rotating-title{font-size:clamp(36px,6vw,66px)}}
+@media(max-width:760px){.contact-section .contact-rotating-title{font-size:clamp(30px,7.1vw,52px)}}
+@media(max-width:390px){.contact-section .contact-rotating-title{font-size:clamp(27px,7vw,33px)}}
