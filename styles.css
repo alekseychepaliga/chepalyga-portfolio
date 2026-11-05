@@ -1069,3 +1069,6 @@ body{overflow-x:clip}
 /* Testimonial supplied circular portraits: grayscale without recropping */
 .testimonial-avatar{overflow:hidden}
 .testimonial-avatar img{display:block;width:100%;height:100%;object-fit:contain;filter:grayscale(1)}
+
+/* Testimonials: logos on transparent backgrounds, with consistent sizing */
+.testimonial-company-logo{background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important}
