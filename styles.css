@@ -1077,3 +1077,6 @@ body{overflow-x:clip}
 .testimonial-placeholder{font-size:13px!important}
 .testimonial-info strong{font-size:13px!important}
 .testimonial-info span{font-size:12px!important}
+
+/* Kolir agency: half-size logo inside the unchanged testimonial logo slot */
+.testimonial-company-logo img[src="Kolir%20agency.svg"]{width:50%;height:50%;object-fit:contain}
