@@ -1091,7 +1091,7 @@ body{overflow-x:clip}
   left:32px;
   display:flex;
   align-items:flex-start;
-  gap:0;
+  gap:18px;
   pointer-events:none;
 }
 .projects-grid .project-card .project-awards img{
