@@ -1080,3 +1080,27 @@ body{overflow-x:clip}
 
 /* Kolir agency: half-size logo inside the unchanged testimonial logo slot */
 .testimonial-company-logo img[src="Kolir%20agency.svg"]{width:50%;height:50%;object-fit:contain}
+
+
+/* Reusable Behance award ribbons on project previews.
+   The left inset matches the project caption on every breakpoint. */
+.projects-grid .project-card .project-awards{
+  position:absolute;
+  z-index:6;
+  top:0;
+  left:32px;
+  display:flex;
+  align-items:flex-start;
+  gap:0;
+  pointer-events:none;
+}
+.projects-grid .project-card .project-awards img{
+  display:block;
+  width:clamp(31px,3.1vw,46px);
+  height:auto;
+  flex:none;
+}
+@media(max-width:760px){
+  .projects-grid .project-card .project-awards{left:20px}
+  .projects-grid .project-card .project-awards img{width:clamp(26px,5vw,37px)}
+}
