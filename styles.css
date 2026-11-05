@@ -1072,3 +1072,8 @@ body{overflow-x:clip}
 
 /* Testimonials: logos on transparent backgrounds, with consistent sizing */
 .testimonial-company-logo{background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important}
+
+/* Testimonials: increase review copy, author name and role by 2px across all cards. */
+.testimonial-placeholder{font-size:13px!important}
+.testimonial-info strong{font-size:13px!important}
+.testimonial-info span{font-size:12px!important}
