@@ -16,13 +16,13 @@
 <main>
 <section class="case-intro" aria-labelledby="case-title">
  <div class="case-breadcrumb"><a href="portfolio.html">[ PROJECTS ]</a><span>[ OMG! SPACE ]</span></div>
- <div class="case-title-row"><h1 id="case-title">OMG! Space /</h1><div class="case-meta"><span class="case-year">Year: —</span><div class="case-tags"><span>Logo</span><span>Branding</span></div></div></div>
+ <div class="case-title-row"><h1 id="case-title">OMG! Space /</h1><div class="case-meta"><span class="case-year">Year: 2024</span><div class="case-tags"><span>Logo</span><span>Branding</span></div></div></div>
  <div class="case-divider"></div>
 </section>
 <section class="case-gallery" aria-label="OMG! Space project gallery">
  <!-- Project media are independent of card previews. Add, reorder, or remove media blocks per case. -->
  <!-- Full-bleed sequences: add class "case-gallery--flush" to this section for zero-gap media. -->
- <figure class="case-media case-media--hero"><video class="omg-boomerang-video" autoplay muted playsinline preload="auto" disablepictureinpicture aria-label="OMG Space opening project video"><source src="OMG_video.mp4" type="video/mp4"></video></figure>
+ <figure class="case-media case-media--hero"><video autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-label="OMG Space opening project video"><source src="OMG_video.mp4" type="video/mp4"></video></figure>
  <div class="case-story"><span class="case-story-index">[ 01 ] &nbsp; THE PROJECT</span><div class="case-story-copy"><p>Project description — coming soon.</p></div></div>
 </section>
 <section class="case-made-for" aria-label="Project client">
@@ -69,28 +69,6 @@
 })();
 </script>
 
-<script>
-/* Forward/backward boomerang playback for the OMG Space opening video. */
-(() => {
- const video=document.querySelector('.omg-boomerang-video');
- if(!video)return;
- video.muted=true;video.playsInline=true;video.loop=false;
- let reversing=false,last=0,raf=0;
- const reverseFrame=(now)=>{
-  if(!reversing)return;
-  if(!last)last=now;
-  const elapsed=Math.min((now-last)/1000,.1);last=now;
-  if(video.seekable.length){
-   const start=video.seekable.start(0);
-   video.currentTime=Math.max(start,video.currentTime-elapsed);
-   if(video.currentTime<=start+.035){reversing=false;last=0;video.currentTime=start;video.play().catch(()=>{});return;}
-  }
-  raf=requestAnimationFrame(reverseFrame);
- };
- video.addEventListener('ended',()=>{video.pause();reversing=true;last=0;raf=requestAnimationFrame(reverseFrame);});
- document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);last=0;}else if(reversing){raf=requestAnimationFrame(reverseFrame);}else if(video.paused){video.play().catch(()=>{});}});
- video.play().catch(()=>{});
-})();
-</script>
+
 <script src="contact-rotation.js" defer></script>
 </body></html>
