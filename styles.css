@@ -1125,3 +1125,15 @@ body{overflow-x:clip}
 .about-copy #about-detail-title{font-size:clamp(40.5px,5.25vw,90px)}
 @media(max-width:850px){.about-copy #about-detail-title{font-size:clamp(33.75px,6vw,56.25px)}}
 @media(max-width:600px){.about-copy #about-detail-title{font-size:clamp(32.25px,8.25vw,48px)}}
+
+/* Footer: email link and Telegram primary CTA */
+.contact-intro .contact-email{display:inline-block;width:auto;min-height:0;padding:0 0 3px;border:0;border-bottom:1px solid currentColor;border-radius:0;background:transparent;color:inherit;font-size:clamp(15px,1.35vw,21px);font-weight:500;line-height:1.25;text-decoration:none;transition:border-color .2s ease}
+.contact-intro .contact-email:hover,.contact-intro .contact-email:focus-visible{background:transparent;color:inherit;border-bottom-color:transparent}
+.contact-intro .contact-telegram-label{margin:25px 0 14px;font-size:clamp(15px,1.35vw,21px);line-height:1.2}
+.contact-intro .contact-telegram-button{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:74px;padding:15px 25px;border:1px solid #fff;border-radius:9999px;background:transparent;color:#fff;font-size:16px;font-weight:600;text-decoration:none;transition:background-color .25s ease,color .25s ease}
+.contact-intro .contact-telegram-button:hover,.contact-intro .contact-telegram-button:focus-visible{background:#fff;color:#000}
+.contact-intro .contact-telegram-button .telegram-icon{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;transform:none;transition:none}
+.contact-intro .contact-telegram-button:hover .telegram-icon,.contact-intro .contact-telegram-button:focus-visible .telegram-icon{transform:none}
+.contact-intro .contact-telegram-button .telegram-icon img{width:100%;height:100%;object-fit:contain;filter:invert(1)}
+.contact-intro .contact-telegram-button:hover .telegram-icon img,.contact-intro .contact-telegram-button:focus-visible .telegram-icon img{filter:none}
+@media(max-width:600px){.contact-intro .contact-telegram-button{min-height:64px}}
