@@ -1104,3 +1104,12 @@ body{overflow-x:clip}
   .projects-grid .project-card .project-awards{left:20px}
   .projects-grid .project-card .project-awards img{width:clamp(26px,5vw,37px)}
 }
+
+/* Mobile: project service badges 20% larger (type and padding). */
+@media(max-width:760px){
+ .project-card .project-tags span,
+ .project-card--narrow.project-card--featured .project-tags span{
+  font-size:13.2px;
+  padding:8.4px 13.2px;
+ }
+}
