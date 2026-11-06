@@ -1144,3 +1144,6 @@ body{overflow-x:clip}
 
 /* Keep email directly below the introductory copy, without paragraph gap */
 .contact-intro > p:first-child{margin-bottom:0!important}
+
+/* Match the email text size to the introductory paragraph */
+.contact-intro a.contact-email{font-size:clamp(15px,1.35vw,21px)!important;letter-spacing:-.04em!important;line-height:1.2!important}
