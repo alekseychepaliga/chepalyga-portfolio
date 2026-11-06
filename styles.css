@@ -1141,3 +1141,6 @@ body{overflow-x:clip}
 /* Email is a text link, never a button */
 .contact-intro a.contact-email{display:inline!important;width:auto!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;border-bottom:1px solid currentColor!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:inherit!important;font-size:inherit!important;font-weight:inherit!important;line-height:inherit!important;text-align:left!important;text-decoration:none!important;transition:border-color .2s ease!important}
 .contact-intro a.contact-email:hover,.contact-intro a.contact-email:focus-visible{border-bottom-color:transparent!important;background:none!important;color:inherit!important}
+
+/* Keep email directly below the introductory copy, without paragraph gap */
+.contact-intro > p:first-child{margin-bottom:0!important}
