@@ -481,7 +481,7 @@ const translations={en:{write:'Instant contact',years:'YEARS<br>OF EXPERIENCE',s
  if(!projects)return;
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
  let value=350,direction=1,last=0,hold=0,raf=0,visible=false,speed=140,nextSpeedChange=0;
- let questionIndex=0,nextQuestionShift=0;
+ let questionIndex=0,nextQuestionShift=0,nextSpecial=0,specialUntil=0;
  const animate=now=>{
   if(!visible||document.hidden||reduced.matches){raf=0;return;}
   if(!last)last=now;
@@ -494,7 +494,10 @@ const translations={en:{write:'Instant contact',years:'YEARS<br>OF EXPERIENCE',s
    if(now>=nextQuestionShift){questionIndex=(questionIndex+1)%3;nextQuestionShift=now+800;}
    const digits=String(Math.round(value)).split("");
    digits[questionIndex]="?";
-   projects.textContent=digits.join("");
+   if(!nextSpecial)nextSpecial=now+6000;
+   if(now>=nextSpecial){specialUntil=now+1200;nextSpecial=now+8000+Math.random()*3000;}
+   const specialRemaining=specialUntil-now;
+   projects.textContent=specialRemaining>600?"500":specialRemaining>0?"???":digits.join("");
   }
   raf=requestAnimationFrame(animate);
  };
