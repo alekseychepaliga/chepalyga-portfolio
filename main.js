@@ -481,8 +481,7 @@ const translations={en:{write:'Instant contact',years:'YEARS<br>OF EXPERIENCE',s
  if(!projects)return;
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
  let value=350,direction=1,last=0,hold=0,raf=0,visible=false,speed=140,nextSpeedChange=0;
- let nextQuestion=0,questionUntil=0,questionIndex=0;
- const questionMarks=["?","??","???"];
+ let questionIndex=0,nextQuestionShift=0;
  const animate=now=>{
   if(!visible||document.hidden||reduced.matches){raf=0;return;}
   if(!last)last=now;
@@ -492,9 +491,10 @@ const translations={en:{write:'Instant contact',years:'YEARS<br>OF EXPERIENCE',s
    value+=direction*speed*delta/1000;
    if(value>=500){value=500;direction=-1;hold=now+100+Math.random()*400;}
    if(value<=200){value=200;direction=1;hold=now+100+Math.random()*400;}
-   if(!nextQuestion)nextQuestion=now+1700;
-   if(now>=nextQuestion){questionUntil=now+500;nextQuestion=now+2600+Math.random()*1800;questionIndex=(questionIndex+1)%questionMarks.length;}
-   projects.textContent=now<questionUntil?questionMarks[questionIndex]:String(Math.round(value));
+   if(now>=nextQuestionShift){questionIndex=(questionIndex+1)%3;nextQuestionShift=now+800;}
+   const digits=String(Math.round(value)).split("");
+   digits[questionIndex]="?";
+   projects.textContent=digits.join("");
   }
   raf=requestAnimationFrame(animate);
  };
