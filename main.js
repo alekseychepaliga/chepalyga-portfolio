@@ -90,7 +90,8 @@ window.translations={en:{write:'Instant contact',years:'YEARS<br>OF EXPERIENCE',
     title.setAttribute('aria-label', pair.join(' '));
     lines.forEach((el, i) => { el.textContent = pair[i].toUpperCase(); });
   };
-  show(phrases[0]);
+  show(currentPair());
+  document.addEventListener('portfolio:languagechange',()=>{cancelAnimationFrame(animationId);show(currentPair());});
   if (reduced) return;
 
   const scramble = (pair) => {
