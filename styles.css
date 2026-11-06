@@ -1120,3 +1120,8 @@ body{overflow-x:clip}
 .case-page .dribbble-shots-grid .case-media{margin:0;min-width:0}
 .case-page .dribbble-shots-grid .case-media img,.case-page .dribbble-shots-grid .case-media video{width:100%;height:auto;display:block}
 @media(max-width:760px){.case-page .case-gallery.dribbble-shots-grid{grid-template-columns:minmax(0,1fr);gap:24px}.case-page .dribbble-project-description{margin-top:24px}}
+
+/* Homepage DESIGN WITH PURPOSE heading: 25% smaller at all breakpoints. */
+.about-copy #about-detail-title{font-size:clamp(40.5px,5.25vw,90px)}
+@media(max-width:850px){.about-copy #about-detail-title{font-size:clamp(33.75px,6vw,56.25px)}}
+@media(max-width:600px){.about-copy #about-detail-title{font-size:clamp(32.25px,8.25vw,48px)}}
