@@ -16,6 +16,7 @@ const apply=(lang)=>{
  attributes.forEach(([el,attr,value])=>el.setAttribute(attr,lang==='uk'?translateText(value):value));
  document.title=lang==='uk'?(document.body.classList.contains('all-works-page')?'Усі роботи — Олексій Чепалига':(document.querySelector('.case-page')||document.body.classList.contains('case-page')?document.title.replace('Oleksiy Chepalyga','Олексій Чепалига'):'Олексій Чепалига — Портфоліо')):(document.body.classList.contains('all-works-page')?'All Works — Oleksiy Chepalyga':(document.body.classList.contains('case-page')?document.title.replace('Олексій Чепалига','Oleksiy Chepalyga'):'Oleksiy Chepalyga — Portfolio'));
  document.documentElement.lang=lang;
+ document.dispatchEvent(new Event('portfolio:languagechange'));
 };
 window.applyFullLanguage=apply;
 const initial=new URLSearchParams(location.search).get('lang')||localStorage.getItem('portfolio-language')||'en';
