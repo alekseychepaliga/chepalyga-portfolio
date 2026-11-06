@@ -11,6 +11,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script src="main.js" defer></script>
+  <script>
+    // Keep the homepage limited to the first ten projects; All Works remains unrestricted.
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('home-projects-grid');
+      if (!grid) return;
+      Array.from(grid.children)
+        .filter((child) => child.classList.contains('project-card'))
+        .slice(10)
+        .forEach((card) => card.remove());
+    });
+  </script>
+
 </head>
 <body>
   <div class="site-shell">
@@ -47,7 +59,7 @@
       </section>
       <div class="work-section-marker"><span class="section-label">[ 02 ]  WORK</span></div>
       <section class="projects" aria-label="Portfolio projects">
-        <div class="projects-grid">
+        <div class="projects-grid" id="home-projects-grid">
           <article class="project-card project-card--wide project-card--featured" aria-label="Youmatched promo landing project">
             <img class="project-image" src="youmatched-cover.png" alt="Youmatched promotional landing — illustrated cards and rider" loading="lazy">
             
