@@ -20,7 +20,7 @@ jobs:
       - name: Checkout preview branch
         uses: actions/checkout@v4
 
-      - name: Deploy static site via FTPS
+      - name: Set up Python\n        uses: actions/setup-python@v5\n        with:\n          python-version: '3.11'\n\n      - name: Install image and video optimizers\n        run: |\n          python -m pip install Pillow\n          sudo apt-get update -qq\n          sudo apt-get install -y ffmpeg\n\n      - name: Optimize media in deployment copy (50% maximum reduction)\n        run: python optimize_media.py\n\n      - name: Deploy static site via FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.6
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -35,4 +35,4 @@ jobs:
             **/.git*/**
             **/node_modules/**
             **/README.md
-            **/GITHUB_TEST.md
+            **/GITHUB_TEST.md\n            **/optimize_media.py
