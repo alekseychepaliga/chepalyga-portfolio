@@ -1113,3 +1113,10 @@ body{overflow-x:clip}
   padding:8.4px 13.2px;
  }
 }
+
+/* Dribbble shots: paired editorial gallery */
+.case-page .dribbble-project-description{max-width:720px;margin:32px 0 0;font-size:clamp(16px,1.5vw,21px);line-height:1.55}
+.case-page .case-gallery.dribbble-shots-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:start}
+.case-page .dribbble-shots-grid .case-media{margin:0;min-width:0}
+.case-page .dribbble-shots-grid .case-media img,.case-page .dribbble-shots-grid .case-media video{width:100%;height:auto;display:block}
+@media(max-width:760px){.case-page .case-gallery.dribbble-shots-grid{grid-template-columns:minmax(0,1fr);gap:24px}.case-page .dribbble-project-description{margin-top:24px}}
