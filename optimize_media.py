@@ -9,7 +9,7 @@ EXCLUDED={"portrait-scroll.mp4"}  # frame-accurate scroll seeking
 MIN_RATIO=0.50
 converted={}
 stats={"before":0,"after":0,"files":0}
-media=[p for p in ROOT.rglob("*") if p.is_file() and p.suffix.lower() in {".png",".jpg",".jpeg",".mp4"} and ".git" not in p.parts]
+media=[p for p in ROOT.rglob("*") if p.is_file() and p.suffix.lower() in {".png",".jpg",".jpeg",".webp",".mp4"} and ".git" not in p.parts]
 for p in media:
     original=p.stat().st_size
     stats["before"]+=original
@@ -18,7 +18,7 @@ for p in media:
         continue
     result=None
     try:
-        if p.suffix.lower() in {".png",".jpg",".jpeg"}:
+        if p.suffix.lower() in {".png",".jpg",".jpeg",".webp"}:
             with Image.open(p) as source:
                 source.load()
                 if getattr(source,"is_animated",False):
@@ -26,7 +26,7 @@ for p in media:
                 # Do not resize: retain the source resolution, proportions and alpha.
                 im=ImageOps.exif_transpose(source).convert("RGBA" if "A" in source.getbands() else "RGB")
                 candidate=p.with_name(p.stem+".optimized.webp")
-                for quality in (88,93,97,100):
+                for quality in (82,88,93,97,100):
                     im.save(candidate,"WEBP",quality=quality,method=6)
                     size=candidate.stat().st_size
                     if original*MIN_RATIO<=size<original:
@@ -36,7 +36,7 @@ for p in media:
         elif p.suffix.lower()==".mp4":
             candidate=p.with_name(p.stem+".optimized.mp4")
             # Quality-first H.264; keep frame rate and dimensions unchanged.
-            for crf in (20,18,16,14):
+            for crf in (22,20,18,16,14):
                 command=["ffmpeg","-hide_banner","-loglevel","error","-y","-i",str(p),"-map","0:v:0","-map","0:a?","-c:v","libx264","-preset","medium","-crf",str(crf),"-pix_fmt","yuv420p","-movflags","+faststart","-c:a","aac","-b:a","160k",str(candidate)]
                 subprocess.run(command,check=True,timeout=240)
                 size=candidate.stat().st_size
@@ -50,13 +50,14 @@ for p in media:
                 os.replace(result,p)
             else:
                 final=p.with_suffix(".webp")
-                if final.exists():
+                if final.exists() and final != p:
                     result.unlink(missing_ok=True)
                     stats["after"]+=original
                     continue
                 os.replace(result,final)
-                converted[p.name]=final.name
-                p.unlink()
+                if final != p:
+                    converted[p.name]=final.name
+                    p.unlink()
             stats["after"]+=size
             stats["files"]+=1
         else:
