@@ -18,20 +18,15 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - name: Verify production FTP directory is configured
+      - name: Verify separate production FTP credentials exist
         env:
-          TARGET: ${{ secrets.FTP_PRODUCTION_DIR }}
+          USERNAME: ${{ secrets.FTP_PRODUCTION_USERNAME }}
+          PASSWORD: ${{ secrets.FTP_PRODUCTION_PASSWORD }}
         run: |
-          if [ -z "$TARGET" ]; then
-            echo "::error::Set FTP_PRODUCTION_DIR to the FTP path for /chepalyga.com before production deployment."
+          if [ -z "$USERNAME" ] || [ -z "$PASSWORD" ]; then
+            echo "::error::Configure FTP_PRODUCTION_USERNAME and FTP_PRODUCTION_PASSWORD for the production-only FTP account."
             exit 1
           fi
-          case "$TARGET" in
-            *preview*|*public_html*|/|./)
-              echo "::error::Unsafe production directory. Refusing to deploy."
-              exit 1
-              ;;
-          esac
 
       - name: Checkout production branch
         uses: actions/checkout@v4
@@ -54,12 +49,12 @@ jobs:
         uses: SamKirkland/FTP-Deploy-Action@v4.3.6
         with:
           server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
+          username: ${{ secrets.FTP_PRODUCTION_USERNAME }}
+          password: ${{ secrets.FTP_PRODUCTION_PASSWORD }}
           protocol: ftps
           port: 21
           local-dir: ./
-          server-dir: ${{ secrets.FTP_PRODUCTION_DIR }}
+          server-dir: ./
           exclude: |
             **/.git*
             **/.git*/**
