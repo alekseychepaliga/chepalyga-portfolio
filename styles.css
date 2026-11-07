@@ -627,3 +627,528 @@ body{overflow-x:clip}
 /* Footer social names: understated underline on hover, keyboard focus and touch. */
 .contact-footer .social-placeholders>span{cursor:pointer;text-decoration:none;text-underline-offset:4px;text-decoration-thickness:1px}
 .contact-footer .social-placeholders>span:hover,.contact-footer .social-placeholders>span:focus-visible,.contact-footer .social-placeholders>span:active{text-decoration:underline}
+
+/* MVP: keep the portrait as an unobstructed safe zone at every desktop width. */
+@media (min-width:761px){
+  .work-intro{grid-template-columns:minmax(0,30%) minmax(0,35%) minmax(0,35%);}
+  .work-intro-left{container-type:inline-size;min-width:0;}
+  .work-intro-left .tags{
+    width:440px;max-width:none;
+    transform:scale(clamp(.3, 0.13cqw, 1));
+    transform-origin:left bottom;
+  }
+  .work-intro-right{
+    min-width:0;
+    padding-left:clamp(20px,2.5vw,44px);
+    padding-right:clamp(8px,1vw,20px);
+  }
+  .work-intro-right p{
+    width:100%;max-width:100%;
+    overflow-wrap:break-word;word-break:normal;
+    font-size:clamp(12px,1.15vw,17px);
+  }
+  .portrait-scroll{min-width:0;isolation:isolate;}
+}
+
+/* v66: enforce the actual grid tracks. A portrait min-height plus 1:1 aspect
+   ratio previously forced its grid item wider than the 35% center track. */
+@media (min-width:761px){
+  .work-intro{
+    display:grid;
+    grid-template-columns:minmax(0,30fr) minmax(0,35fr) minmax(0,35fr);
+    align-items:stretch;
+  }
+  .work-intro>.portrait-scroll{
+    width:100%;
+    min-width:0;
+    min-height:0;
+    height:auto;
+    aspect-ratio:1 / 1;
+    align-self:start;
+    overflow:hidden;
+  }
+  .work-intro>.work-intro-left{
+    min-width:0;
+    overflow:hidden;
+  }
+  .work-intro>.work-intro-right{
+    min-width:0;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+  }
+  .work-intro>.work-intro-right p{
+    position:relative;
+    width:100%;
+    max-width:100%;
+    margin:0;
+    overflow-wrap:normal;
+    word-break:normal;
+  }
+  .work-intro-left .tags{
+    width:440px;
+    max-width:none;
+    transform:scale(.68);
+    transform-origin:left bottom;
+  }
+}
+@media (min-width:1200px){
+  .work-intro-left .tags{transform:scale(.82);}
+}
+@media (min-width:1550px){
+  .work-intro-left .tags{transform:scale(1);}
+}
+@media (min-width:761px) and (max-width:950px){
+  .work-intro-left .tags{transform:scale(.49);}
+  .work-intro-left h2{font-size:clamp(11px,1.5vw,16px);}
+  .work-intro-left h2 .scroll-arrow-icon{flex-shrink:0;}
+}
+
+/* v67: restrained hover separation and more legible ambient signals. */
+@media (hover:hover) and (pointer:fine) and (min-width:761px){
+  .work-intro .tags.is-visible > span,
+  .work-intro.is-visible .tags > span{
+    transition:transform 950ms cubic-bezier(.2,1.13,.26,1),opacity 210ms ease;
+    transition-delay:var(--tag-delay,0ms);
+  }
+  .work-intro.is-visible .tags:hover > span{
+    transition:transform 520ms cubic-bezier(.2,.8,.2,1),opacity 210ms ease;
+    transition-delay:0ms;
+    transform:translate3d(var(--hover-x,0px),var(--hover-y,0px),0) rotate(var(--tag-angle,-10deg)) scale(1);
+  }
+  .work-intro .tags > span:nth-child(1){--hover-x:-16px;--hover-y:-15px}
+  .work-intro .tags > span:nth-child(2){--hover-x:5px;--hover-y:-23px}
+  .work-intro .tags > span:nth-child(3){--hover-x:-22px;--hover-y:5px}
+  .work-intro .tags > span:nth-child(4){--hover-x:19px;--hover-y:-8px}
+  .work-intro .tags > span:nth-child(5){--hover-x:-8px;--hover-y:21px}
+  .work-intro .tags > span:nth-child(6){--hover-x:24px;--hover-y:20px}
+}
+/* The ring is baked into the supplied SVG: breathe the SVG itself. */
+@keyframes exact-arrow-breathe-wide{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.78;transform:scale(1.09)}
+}
+.work-intro-left h2 .scroll-arrow-icon .scroll-arrow-art{
+  animation:exact-arrow-breathe-wide 2.8s ease-in-out infinite!important;
+}
+@keyframes status-breathe-strong{
+  0%,100%{filter:brightness(.55);box-shadow:0 2px 5px rgba(90,160,45,.18)}
+  50%{filter:brightness(1.55);box-shadow:0 2px 18px rgba(122,224,50,.75),0 0 12px rgba(122,224,50,.45)}
+}
+.status-light{animation:status-breathe-strong 3.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){
+  .work-intro-left h2 .scroll-arrow-icon .scroll-arrow-art,
+  .status-light{animation:none!important}
+  .work-intro.is-visible .tags:hover > span{transition:none!important}
+}
+
+/* v68: finished drop animation uses fill-mode:both and owns transform.
+   Release that animation on hover so the separation transform can run. */
+@media (hover:hover) and (pointer:fine) and (min-width:761px){
+  .work-intro.is-visible .tags.is-dropping:hover > span{
+    animation:none!important;
+    opacity:1!important;
+    transform:translate3d(var(--hover-x,0px),var(--hover-y,0px),0) rotate(var(--tag-angle,-10deg)) scale(1)!important;
+    transition:transform 520ms cubic-bezier(.2,.8,.2,1)!important;
+    transition-delay:0ms!important;
+  }
+  .work-intro.is-visible .tags.is-dropping:not(:hover) > span{
+    transition:transform 520ms cubic-bezier(.2,.8,.2,1);
+  }
+}
+@keyframes status-breathe-balanced{
+  0%,100%{filter:brightness(.88);box-shadow:0 2px 8px rgba(90,160,45,.3)}
+  50%{filter:brightness(1.35);box-shadow:0 2px 16px rgba(122,224,50,.6),0 0 9px rgba(122,224,50,.3)}
+}
+.status-light{animation:status-breathe-balanced 3.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.status-light{animation:none!important}}
+
+/* v69: move the pill cluster inward and reserve room for its hover spread.
+   Keep clipping at the portrait boundary rather than allowing overlap. */
+@media (min-width:761px){
+  .work-intro-left .tags{
+    left:clamp(14px,1.4vw,22px);
+    transform:scale(.48);
+    transform-origin:left bottom;
+  }
+}
+@media (min-width:1050px){
+  .work-intro-left .tags{transform:scale(.57)}
+}
+@media (min-width:1200px){
+  .work-intro-left .tags{transform:scale(.63)}
+}
+@media (min-width:1400px){
+  .work-intro-left .tags{transform:scale(.74)}
+}
+@media (min-width:1550px){
+  .work-intro-left .tags{transform:scale(.82)}
+}
+/* Raise the minimum brightness by ten percentage points. */
+@keyframes status-breathe-balanced{
+  0%,100%{filter:brightness(.98);box-shadow:0 2px 8px rgba(90,160,45,.3)}
+  50%{filter:brightness(1.35);box-shadow:0 2px 16px rgba(122,224,50,.6),0 0 9px rgba(122,224,50,.3)}
+}
+
+/* v70: the cluster fits its real column width, including hover clearance. */
+@media (min-width:761px){
+  .work-intro>.work-intro-left{overflow:hidden}
+  .work-intro-left .tags{
+    left:30px!important;
+    width:540px!important;
+    max-width:none!important;
+    transform:scale(var(--pill-fit-scale,.6))!important;
+    transform-origin:left bottom!important;
+  }
+}
+
+/* v71: after the one-time drop, hover is a reversible transition, not a replay. */
+@media (min-width:761px){
+  .work-intro.is-visible .tags.is-settled > span,
+  .work-intro.is-visible .tags.is-dropping.is-settled > span{
+    animation:none!important;
+    opacity:1!important;
+    transform:translate3d(0,0,0) rotate(var(--tag-angle,-10deg)) scale(1)!important;
+    transition:transform 520ms cubic-bezier(.2,.8,.2,1)!important;
+    transition-delay:0ms!important;
+  }
+  .work-intro.is-visible .tags.is-settled:hover > span,
+  .work-intro.is-visible .tags.is-dropping.is-settled:hover > span{
+    transform:translate3d(var(--hover-x,0px),var(--hover-y,0px),0) rotate(var(--tag-angle,-10deg)) scale(1)!important;
+  }
+}
+
+/* MVP projects: show original preview colors at all times. */
+.project-card--featured .project-image{filter:none!important}
+@media(hover:hover) and (pointer:fine){.project-card--featured:hover .project-image{filter:none!important}}
+
+/* Unified project caption inset: identical left and bottom spacing across card widths. */
+.projects-grid .project-card .project-details{
+  left:32px!important;
+  right:32px!important;
+  bottom:32px!important;
+  text-align:left;
+}
+.projects-grid .project-card .project-tags{justify-content:flex-start}
+@media(max-width:760px){
+  .projects-grid .project-card .project-details{
+    left:20px!important;
+    right:20px!important;
+    bottom:20px!important;
+  }
+}
+
+/* v74: project captions — titles 10% smaller, service pills 20% smaller. */
+@media(min-width:761px){
+ .projects-grid .project-card .project-details h3,
+ .projects-grid .project-card--narrow.project-card--featured .project-details h3{
+   font-size:clamp(19.8px,1.845vw,32.4px)!important;
+ }
+ .projects-grid .project-card .project-tags span,
+ .projects-grid .project-card--narrow.project-card--featured .project-tags span{
+   font-size:clamp(8px,.624vw,10.4px)!important;
+   padding:6.4px 9.6px!important;
+ }
+}
+@media(max-width:760px){
+ .projects-grid .project-card .project-details h3,
+ .projects-grid .project-card--narrow.project-card--featured .project-details h3{
+   font-size:17.28px!important;
+ }
+ .projects-grid .project-card .project-tags span,
+ .projects-grid .project-card--narrow.project-card--featured .project-tags span{
+   font-size:4.4px!important;
+   padding:2.8px 4.4px!important;
+ }
+}
+
+/* Project count beside VIEW ALL WORKS */
+.all-works-link .all-works-count{font-size:14px;font-weight:500;letter-spacing:.04em;font-variant-numeric:tabular-nums;white-space:nowrap;transform:none!important}
+.all-works-link:hover .all-works-count,.all-works-link:focus-visible .all-works-count{transform:none!important}
+
+/* Keep project count upright on hover, overriding generic link span hover rules. */
+.all-works-link:hover span.all-works-count,.all-works-link:focus-visible span.all-works-count{transform:none!important;rotate:none!important}
+
+/* Match project counter typography to VIEW ALL WORKS label. */
+.all-works-link span.all-works-count{font-family:inherit;font-size:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit}
+
+/* All Projects: consistent two-column gallery, independent from home mosaic. */
+@media(min-width:761px){
+ .all-works-page .projects-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .all-works-page .projects-grid>.project-card{grid-column:span 1;height:auto;aspect-ratio:1.55/1}
+}
+@media(min-width:601px) and (max-width:760px){
+ .all-works-page .projects-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .all-works-page .projects-grid>.project-card{grid-column:span 1;height:auto;aspect-ratio:1.4/1}
+}
+@media(max-width:600px){
+ .all-works-page .projects-grid{grid-template-columns:1fr;gap:12px}
+ .all-works-page .projects-grid>.project-card{grid-column:span 1;width:100%;height:auto;aspect-ratio:1.55/1}
+}
+
+/* Auto-loading portfolio grid: preserve the layout while cards wait to be revealed. */
+.all-works-page .projects-grid>.project-card[hidden]{display:none!important}
+.all-works-page .all-works-load-sentinel{height:1px;width:100%;pointer-events:none}
+.all-works-page .all-works-load-sentinel[hidden]{display:none}
+
+/* Individual project case page */
+.case-page .case-intro{padding-top:32px}
+.case-page .case-breadcrumb{display:flex;flex-wrap:wrap;gap:16px;font-size:11px;letter-spacing:.07em;color:#8a8a8a}
+.case-page .case-breadcrumb a:hover{color:#050505}
+.case-page .case-title-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:30px 0 22px}
+.case-page .case-title-row h1{font-size:clamp(48px,9vw,136px);line-height:.95;letter-spacing:-.075em;margin:0;font-weight:600;overflow-wrap:anywhere}
+.case-page .case-meta{display:flex;align-items:flex-end;flex-direction:column;gap:12px;padding-bottom:7px;flex-shrink:0}
+.case-page .case-year,.case-page .case-tags span{display:inline-flex;align-items:center;border:1px solid #bcbcbc;border-radius:100px;padding:8px 14px;font-size:11px;line-height:1;white-space:nowrap}
+.case-page .case-tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.case-page .case-lead{max-width:580px;font-size:clamp(16px,2vw,24px);line-height:1.4;margin:36px 0 44px}
+.case-page .case-divider{height:1px;background:#bdbdbd;margin-bottom:20px}
+.case-page .case-gallery{display:flex;flex-direction:column;gap:16px}
+.case-page .case-media{margin:0;width:100%;overflow:hidden}
+.case-page .case-media--hero img{width:100%;height:auto;display:block}
+.case-page .case-story{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:65px 0 78px}
+.case-page .case-story-index{font-size:11px;letter-spacing:.08em;color:#888}
+.case-page .case-story p{font-size:clamp(22px,3vw,42px);line-height:1.18;letter-spacing:-.04em;margin:0}
+.case-page .case-media--placeholder{aspect-ratio:16/9;background:#e7e7e7;display:grid;place-items:center}
+.case-page .case-media--placeholder span{font-size:11px;letter-spacing:.08em;color:#888}
+.case-page .case-back{padding:52px 0 90px;text-align:right;font-size:12px;font-weight:600}
+.case-page .case-back a:hover{text-decoration:underline}
+@media(max-width:760px){.case-page .case-title-row{align-items:flex-start;flex-direction:column;gap:20px}.case-page .case-meta{align-items:flex-start;flex-direction:row;flex-wrap:wrap}.case-page .case-lead{margin:24px 0 36px}.case-page .case-story{grid-template-columns:1fr;gap:24px;padding:42px 0 55px}.case-page .case-back{padding:36px 0 65px}}
+
+/* Make linked project card behave like its original non-linked card. */
+.project-card .case-card-link{position:absolute;inset:0;display:block;color:inherit;z-index:1}
+.project-card .case-card-link>.project-image{width:100%;height:100%;object-fit:cover;display:block}
+.project-card .case-card-link>.project-details{position:absolute;z-index:2;bottom:0;left:0;right:0}
+
+/* Case study media layout variants: media are never tied to listing thumbnails. */
+.case-page .case-gallery--flush{gap:0}
+.case-page .case-gallery--flush>.case-media{margin:0}
+.case-page .case-gallery--flush>.case-media img,
+.case-page .case-gallery--flush>.case-media video{display:block;width:100%;height:auto}
+.case-page .case-gallery--flush>.case-media+.case-media{margin-top:0}
+.case-page .case-media img,.case-page .case-media video{display:block;width:100%;height:auto}
+.case-page .case-media--split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.case-page .case-gallery--flush .case-media--split{gap:0}
+@media(max-width:600px){.case-page .case-media--split{grid-template-columns:1fr}}
+
+/* Linked cards: keep titles and badges above the dark gradient overlay. */
+.projects-grid .project-card>.case-card-link{position:absolute;inset:0;display:block;z-index:3;color:#fff}
+.projects-grid .project-card>.case-card-link>.project-details{position:absolute;z-index:5;color:#fff}
+.projects-grid .project-card>.case-card-link>.project-details h3{color:#fff}
+.projects-grid .project-card>.case-card-link>.project-details .project-tags span{color:#fff;border-color:rgba(255,255,255,.65)}
+
+/* Restore bottom dark gradient inside linked cards, below text and badges. */
+.projects-grid .project-card--featured>.case-card-link::after{
+ content:"";position:absolute;inset:25% 0 0;
+ background:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.14) 30%,rgba(0,0,0,.83) 100%);
+ z-index:2;pointer-events:none;
+}
+.projects-grid .project-card--featured>.case-card-link>.project-details{z-index:3}
+
+/* Project metadata: stacked year + service pills, matching case layout reference. */
+.case-page .case-meta{display:grid;grid-template-columns:auto auto;align-items:start;gap:clamp(20px,3.2vw,48px);padding-bottom:0}
+.case-page .case-year{background:#050505;color:#fff;border:1px solid #050505;min-width:clamp(130px,14vw,225px);justify-content:center}
+.case-page .case-tags{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px}
+.case-page .case-year,.case-page .case-tags span{font-size:clamp(13px,1.4vw,20px);font-weight:400;line-height:1.15;padding:10px 17px;border-radius:999px;letter-spacing:-.035em}
+.case-page .case-tags span{border:1.5px solid #050505;color:#050505;background:#fff}
+@media(max-width:760px){.case-page .case-meta{grid-template-columns:auto auto;gap:20px}.case-page .case-year{min-width:0}.case-page .case-year,.case-page .case-tags span{font-size:14px;padding:9px 13px}}
+
+/* Case metadata pills: 35% smaller than previous sizing. */
+.case-page .case-year,.case-page .case-tags span{font-size:clamp(8.5px,.91vw,13px);padding:6.5px 11px;border-radius:999px}
+.case-page .case-year{min-width:clamp(85px,9.1vw,146px)}
+.case-page .case-tags{gap:6.5px}
+@media(max-width:760px){.case-page .case-year,.case-page .case-tags span{font-size:9.1px;padding:5.85px 8.45px}}
+
+/* Youngbodies gallery: consecutive media separated by exactly 20px. */
+.case-page .case-gallery--youngbodies{gap:20px}
+.case-page .case-gallery--youngbodies>.case-media{margin:0}
+
+/* All Works top navigation back to the main page. */
+.all-works-breadcrumb{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.all-works-breadcrumb a{color:inherit;text-decoration:none;transition:opacity .2s ease}
+.all-works-breadcrumb a:hover,.all-works-breadcrumb a:focus-visible{opacity:.5}
+
+/* Breadcrumb: previous page muted, current page dark. */
+.all-works-page .all-works-breadcrumb a{color:#929292;opacity:1;transition:color .2s ease}
+.all-works-page .all-works-breadcrumb a:hover,.all-works-page .all-works-breadcrumb a:focus-visible{color:#050505;opacity:1}
+.all-works-page .all-works-breadcrumb span{color:#050505}
+
+/* Unified breadcrumb behavior across all internal project pages. */
+.case-page .case-breadcrumb a{color:#929292;opacity:1;text-decoration:none;transition:color .2s ease}
+.case-page .case-breadcrumb a:hover,.case-page .case-breadcrumb a:focus-visible{color:#050505;opacity:1}
+.case-page .case-breadcrumb>span{color:#050505}
+
+/* Case footer uses the exact wide CTA styling from the home work section. */
+.case-page .case-back{text-align:initial}
+.case-page .case-back .all-works-link{width:100%;font-size:16px;text-decoration:none}
+.case-page .case-back .all-works-link:hover,.case-page .case-back .all-works-link:focus-visible{text-decoration:none}
+
+/* Absolem: full-width black logo panel, then flush image sequence. */
+.case-page .case-gallery--absolem{gap:0}
+.case-gallery--absolem>.case-media{margin:0}
+.case-gallery--absolem .case-media--absolem-logo{height:700px;background:#000;display:flex;align-items:center;justify-content:center}
+.case-gallery--absolem .case-media--absolem-logo img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;transform:translateY(105px) scale(.7);transform-origin:center}
+
+/* Absolem: only the closing video is separated from the flush image sequence. */
+.case-page .case-gallery--absolem>.case-media--absolem-video{margin-top:20px}
+.case-page .case-gallery--absolem>.case-media--absolem-video video{display:block;width:100%;height:auto}
+
+/* All project detail pages: service pills run horizontally on mobile. */
+@media (max-width:760px){
+ .case-page .case-tags{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:none}
+ .case-page .case-tags::-webkit-scrollbar{display:none}
+ .case-page .case-tags span{flex:0 0 auto}
+ .case-page .case-meta{max-width:100%;grid-template-columns:auto minmax(0,1fr)}
+}
+
+/* Crypton case: 20px between consecutive gallery images. */
+.case-page .case-gallery--crypton{gap:20px}
+.case-page .case-gallery--crypton>.case-media{margin:0}
+
+/* Crypton final video: 700px panel with centered, 60%-size square video. */
+.case-page .case-gallery--crypton>.case-media--crypton-end{height:700px;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.case-page .case-gallery--crypton>.case-media--crypton-end video{display:block;width:60%;max-width:420px;aspect-ratio:1/1;height:auto;max-height:60%;object-fit:contain}
+
+/* United Barge Co: 20px spacing only before the closing video. */
+.case-page .case-gallery--flush>.case-media--barge-end{margin-top:20px}
+
+/* Shared project attribution — client/agency name and optional logo. */
+.case-page .case-made-for{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 20px 30px;gap:0}
+.case-page .case-made-for-label{font-size:16px;line-height:1.4;font-weight:500;margin:0 0 18px}
+.case-page .case-made-for-logo{width:240px;height:45px;display:flex;align-items:center;justify-content:center;margin:0 0 18px}
+.case-page .case-made-for-logo img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.case-page .case-made-for-link{font-size:16px;line-height:1.4;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.case-page .case-made-for-link[href]:hover{opacity:.65}
+.case-page .case-made-for-link:not([href]){opacity:.45;text-decoration:none}
+@media(max-width:760px){.case-page .case-made-for{padding:56px 16px 24px}}
+
+/* Ensure Made For is centered within the full case width on every viewport. */
+.case-page .case-made-for{box-sizing:border-box;width:100%;margin-inline:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.case-page .case-made-for>.case-made-for-label,.case-page .case-made-for>.case-made-for-logo,.case-page .case-made-for>.case-made-for-link{align-self:center;margin-left:auto;margin-right:auto;text-align:center}
+.case-page .case-made-for>.case-made-for-logo{flex:0 0 45px;width:240px;max-width:100%;display:flex;align-items:center;justify-content:center}
+
+/* Footer social links: retain the original span appearance and hover behavior. */
+.contact-footer .social-placeholders>a{color:inherit;font:inherit;cursor:pointer;text-decoration:none;text-underline-offset:4px;text-decoration-thickness:1px}
+.contact-footer .social-placeholders>a:hover,.contact-footer .social-placeholders>a:focus-visible,.contact-footer .social-placeholders>a:active{text-decoration:underline}
+
+/* Final CTA only: stable two-line headline and animated final phrase. */
+.contact-section .contact-rotating-title{min-width:0;max-width:100%;overflow:visible}
+.contact-section .contact-title-fixed{display:block;white-space:nowrap}
+.contact-section .contact-title-second{display:flex;flex-direction:column;align-items:flex-start;min-width:0;max-width:100%}
+.contact-section .contact-word-slot{position:relative;display:block;width:100%;height:1.05em;min-width:0;overflow:visible}
+.contact-section .contact-word{position:absolute;left:0;top:0;display:block;white-space:nowrap;max-width:100%;opacity:0;transform:translateY(.26em);filter:blur(5px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1),filter .55s ease;pointer-events:none}
+.contact-section .contact-word.is-active{opacity:1;transform:translateY(0);filter:blur(0)}
+.contact-section .contact-word.is-leaving{opacity:0;transform:translateY(-.22em);filter:blur(5px)}
+@media(min-width:1100px){.contact-section .contact-rotating-title{font-size:clamp(46px,5.3vw,96px)}}
+@media(max-width:1099px){.contact-section .contact-rotating-title{font-size:clamp(34px,5.8vw,66px)}}
+@media(max-width:760px){.contact-section .contact-rotating-title{font-size:clamp(30px,7.1vw,52px)}}
+@media(max-width:390px){.contact-section .contact-rotating-title{font-size:clamp(27px,7vw,33px)}}
+@media(prefers-reduced-motion:reduce){.contact-section .contact-word{transition:none;filter:none;transform:none}}
+
+/* Keep "something [word]" on one line when space permits; mobile stacks safely. */
+@media(min-width:1100px){
+ .contact-section .contact-rotating-title{font-size:clamp(38px,4.1vw,76px)}
+ .contact-section .contact-title-second{flex-direction:row;align-items:baseline;gap:.22em;white-space:nowrap}
+ .contact-section .contact-word-slot{flex:1 1 auto;width:auto;min-width:0;height:1.05em}
+ .contact-section .contact-word{font-size:inherit}
+}
+
+/* Size the longest desktop phrase within the CTA text column. */
+@media(min-width:1100px){.contact-section .contact-rotating-title{font-size:clamp(34px,3.3vw,60px)}}
+
+/* Final CTA: three fixed lines; only third line scrambles, with no crossfade. */
+.contact-section .contact-rotating-title{min-width:0;width:100%;max-width:100%;overflow:visible}
+.contact-section .contact-title-second{display:flex;flex-direction:column;align-items:flex-start;white-space:normal;gap:0}
+.contact-section .contact-word-slot{display:block;position:relative;flex:none;width:100%;height:1.05em;min-width:0;overflow:visible}
+.contact-section .contact-word,.contact-section .contact-word.is-active{display:block;position:absolute;left:0;top:0;max-width:100%;opacity:1;transform:none;filter:none;transition:none;white-space:nowrap}
+@media(min-width:1100px){.contact-section .contact-rotating-title{font-size:clamp(42px,5.2vw,94px)}}
+@media(min-width:761px) and (max-width:1099px){.contact-section .contact-rotating-title{font-size:clamp(36px,6vw,66px)}}
+@media(max-width:760px){.contact-section .contact-rotating-title{font-size:clamp(30px,7.1vw,52px)}}
+@media(max-width:390px){.contact-section .contact-rotating-title{font-size:clamp(27px,7vw,33px)}}
+
+/* Testimonial supplied circular portraits: grayscale without recropping */
+.testimonial-avatar{overflow:hidden}
+.testimonial-avatar img{display:block;width:100%;height:100%;object-fit:contain;filter:grayscale(1)}
+
+/* Testimonials: logos on transparent backgrounds, with consistent sizing */
+.testimonial-company-logo{background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important}
+
+/* Testimonials: increase review copy, author name and role by 2px across all cards. */
+.testimonial-placeholder{font-size:13px!important}
+.testimonial-info strong{font-size:13px!important}
+.testimonial-info span{font-size:12px!important}
+
+/* Kolir agency: half-size logo inside the unchanged testimonial logo slot */
+.testimonial-company-logo img[src="Kolir%20agency.svg"]{width:50%;height:50%;object-fit:contain}
+
+
+/* Reusable Behance award ribbons on project previews.
+   The left inset matches the project caption on every breakpoint. */
+.projects-grid .project-card .project-awards{
+  position:absolute;
+  z-index:6;
+  top:0;
+  left:32px;
+  display:flex;
+  align-items:flex-start;
+  gap:18px;
+  pointer-events:none;
+}
+.projects-grid .project-card .project-awards img{
+  display:block;
+  width:clamp(31px,3.1vw,46px);
+  height:auto;
+  flex:none;
+}
+@media(max-width:760px){
+  .projects-grid .project-card .project-awards{left:20px}
+  .projects-grid .project-card .project-awards img{width:clamp(26px,5vw,37px)}
+}
+
+/* Mobile: project service badges 20% larger (type and padding). */
+@media(max-width:760px){
+ .project-card .project-tags span,
+ .project-card--narrow.project-card--featured .project-tags span{
+  font-size:13.2px;
+  padding:8.4px 13.2px;
+ }
+}
+
+/* Dribbble shots: paired editorial gallery */
+.case-page .dribbble-project-description{max-width:720px;margin:32px 0 0;font-size:clamp(16px,1.5vw,21px);line-height:1.55}
+.case-page .case-gallery.dribbble-shots-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:start}
+.case-page .dribbble-shots-grid .case-media{margin:0;min-width:0}
+.case-page .dribbble-shots-grid .case-media img,.case-page .dribbble-shots-grid .case-media video{width:100%;height:auto;display:block}
+@media(max-width:760px){.case-page .case-gallery.dribbble-shots-grid{grid-template-columns:minmax(0,1fr);gap:24px}.case-page .dribbble-project-description{margin-top:24px}}
+
+/* Homepage DESIGN WITH PURPOSE heading: 25% smaller at all breakpoints. */
+.about-copy #about-detail-title{font-size:clamp(40.5px,5.25vw,90px)}
+@media(max-width:850px){.about-copy #about-detail-title{font-size:clamp(33.75px,6vw,56.25px)}}
+@media(max-width:600px){.about-copy #about-detail-title{font-size:clamp(32.25px,8.25vw,48px)}}
+
+/* Footer: email link and Telegram primary CTA */
+.contact-intro .contact-email{display:inline-block;width:auto;min-height:0;padding:0 0 3px;border:0;border-bottom:1px solid currentColor;border-radius:0;background:transparent;color:inherit;font-size:clamp(15px,1.35vw,21px);font-weight:500;line-height:1.25;text-decoration:none;transition:border-color .2s ease}
+.contact-intro .contact-email:hover,.contact-intro .contact-email:focus-visible{background:transparent;color:inherit;border-bottom-color:transparent}
+.contact-intro .contact-telegram-label{margin:25px 0 14px;font-size:clamp(15px,1.35vw,21px);line-height:1.2}
+.contact-intro .contact-telegram-button{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:74px;padding:15px 25px;border:1px solid #fff;border-radius:9999px;background:transparent;color:#fff;font-size:16px;font-weight:600;text-decoration:none;transition:background-color .25s ease,color .25s ease}
+.contact-intro .contact-telegram-button:hover,.contact-intro .contact-telegram-button:focus-visible{background:#fff;color:#000}
+.contact-intro .contact-telegram-button .telegram-icon{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;transform:none;transition:none}
+.contact-intro .contact-telegram-button:hover .telegram-icon,.contact-intro .contact-telegram-button:focus-visible .telegram-icon{transform:none}
+.contact-intro .contact-telegram-button .telegram-icon img{width:100%;height:100%;object-fit:contain;filter:invert(1)}
+.contact-intro .contact-telegram-button:hover .telegram-icon img,.contact-intro .contact-telegram-button:focus-visible .telegram-icon img{filter:none}
+@media(max-width:600px){.contact-intro .contact-telegram-button{min-height:64px}}
+
+/* Email is a text link, never a button */
+.contact-intro a.contact-email{display:inline!important;width:auto!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;border-bottom:1px solid currentColor!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:inherit!important;font-size:inherit!important;font-weight:inherit!important;line-height:inherit!important;text-align:left!important;text-decoration:none!important;transition:border-color .2s ease!important}
+.contact-intro a.contact-email:hover,.contact-intro a.contact-email:focus-visible{border-bottom-color:transparent!important;background:none!important;color:inherit!important}
+
+/* Keep email directly below the introductory copy, without paragraph gap */
+.contact-intro > p:first-child{margin-bottom:0!important}
+
+/* Match the email text size to the introductory paragraph */
+.contact-intro a.contact-email{font-size:clamp(15px,1.35vw,21px)!important;letter-spacing:-.04em!important;line-height:1.2!important}
+
+/* Footer Telegram CTA: use the same two supplied SVG states as the header. */
+.contact-intro .contact-telegram-button .telegram-icon,.contact-intro .contact-telegram-button:hover .telegram-icon,.contact-intro .contact-telegram-button:focus-visible .telegram-icon{background:transparent!important;color:inherit!important;transform:none!important;overflow:visible;flex:none}
+.contact-intro .contact-telegram-button .telegram-icon img{content:url('TG_white.svg');filter:none!important;transform:none!important}
+.contact-intro .contact-telegram-button:hover .telegram-icon img,.contact-intro .contact-telegram-button:focus-visible .telegram-icon img{content:url('TG_black.svg');filter:none!important}

@@ -1,5 +1,5 @@
 const menuButton=document.querySelector('.menu-button');const mobileMenu=document.querySelector('.mobile-menu');menuButton.addEventListener('click',()=>{const isOpen=menuButton.getAttribute('aria-expanded')==='true';menuButton.setAttribute('aria-expanded',String(!isOpen));mobileMenu.hidden=isOpen;menuButton.setAttribute('aria-label',isOpen?'Open menu':'Close menu')});mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mobileMenu.hidden=true;menuButton.setAttribute('aria-expanded','false')}));
-const translations={en:{write:'instant Telegram',years:'YEARS<br>OF EXPERIENCE',statement:'CREATING VISUAL IDENTITIES, DIGITAL EXPERIENCES AND CREATIVE SYSTEMS THAT COMBINE CLARITY WITH CHARACTER.',available:'AVAILABLE<br>NOW',selected:'SELECTED WORKS',bio:'Hi, I’m Oleksiy — a graphic and web designer. I’ve been doing this for 15 years — and I truly love it.'},uk:{write:'instant Telegram',years:'РОКІВ<br>ДОСВІДУ',statement:'СТВОРЮЮ ВІЗУАЛЬНІ ІДЕНТИЧНОСТІ, ЦИФРОВИЙ ДОСВІД І КРЕАТИВНІ СИСТЕМИ, ЩО ПОЄДНУЮТЬ ЯСНІСТЬ І ХАРАКТЕР.',available:'ВІДКРИТИЙ<br>ДО ПРОЄКТІВ',selected:'ВИБРАНІ РОБОТИ',bio:'Привіт, я Олексій — графічний і вебдизайнер. Займаюся дизайном уже 15 років і щиро люблю свою справу.'}};document.querySelectorAll('[data-lang]').forEach(button=>button.addEventListener('click',()=>{const lang=button.dataset.lang;document.documentElement.lang=lang==='uk'?'uk':'en';document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));document.querySelectorAll('[data-i18n]').forEach(node=>{node.innerHTML=translations[lang][node.dataset.i18n]})}));
+window.translations={en:{write:'Instant contact',years:'YEARS<br>OF EXPERIENCE',statement:'CREATING VISUAL IDENTITIES, DIGITAL EXPERIENCES AND CREATIVE SYSTEMS THAT COMBINE CLARITY WITH CHARACTER.',available:'AVAILABLE<br>NOW',selected:'SELECTED WORKS',bio:'Hi, I’m Oleksiy — a graphic and web designer. I’ve been doing this for 15 years — and I truly love it.'},uk:{write:'Швидкий зв’язок',years:'РОКІВ<br>ДОСВІДУ',statement:'СТВОРЮЮ ВІЗУАЛЬНІ ІДЕНТИЧНОСТІ, ЦИФРОВИЙ ДОСВІД І КРЕАТИВНІ СИСТЕМИ, ЩО ПОЄДНУЮТЬ ЯСНІСТЬ І ХАРАКТЕР.',available:'ВІДКРИТИЙ<br>ДО ПРОЄКТІВ',selected:'ВИБРАНІ РОБОТИ',bio:'Привіт, я Олексій — графічний і вебдизайнер. Займаюся дизайном уже 15 років і щиро люблю свою справу.'}};
 
 
 // Scroll-scrubbed portrait: zero autoplay, frame advances only when page scrolls.
@@ -61,6 +61,18 @@ const translations={en:{write:'instant Telegram',years:'YEARS<br>OF EXPERIENCE',
   const title = document.querySelector('.scramble-title');
   if (!title) return;
   const lines = [...title.querySelectorAll('.scramble-line')];
+  const phrasesEnglish = [
+    ['YOU THINK IT /', 'I DESIGN IT /'],
+    ['making dsgn /', 'since 2011 /'],
+    ['on my own /', 'zero bullshit /'],
+    ['Your favorite /', 'designer /']
+  ];
+  const phrasesUkrainian = [
+    ['ТИ УЯВЛЯЄШ /', 'Я СТВОРЮЮ /'],
+    ['РОБЛЮ ДИЗАЙН /', 'З 2011 РОКУ /'],
+    ['САМ СОБІ /', 'БЕЗ БУЛШІТУ /'],
+    ['ТВІЙ УЛЮБЛЕНИЙ /', 'ДИЗАЙНЕР /']
+  ];
   const phrases = [
     ['YOU THINK IT /', 'I DESIGN IT /'],
     ['making dsgn /', 'since 2011 /'],
@@ -73,11 +85,13 @@ const translations={en:{write:'instant Telegram',years:'YEARS<br>OF EXPERIENCE',
   let animationId = 0;
   const progressBar = document.querySelector('.section-rule');
 
+  const currentPair=()=>document.documentElement.lang==='uk'?phrasesUkrainian[index]:phrasesEnglish[index];
   const show = (pair) => {
     title.setAttribute('aria-label', pair.join(' '));
     lines.forEach((el, i) => { el.textContent = pair[i].toUpperCase(); });
   };
-  show(phrases[0]);
+  show(currentPair());
+  document.addEventListener('portfolio:languagechange',()=>{cancelAnimationFrame(animationId);show(currentPair());});
   if (reduced) return;
 
   const scramble = (pair) => {
@@ -103,12 +117,13 @@ const translations={en:{write:'instant Telegram',years:'YEARS<br>OF EXPERIENCE',
     };
     animationId = requestAnimationFrame(render);
   };
-  setTimeout(() => scramble(phrases[0]), 720);
+  setTimeout(() => scramble(currentPair()), 720);
+  document.addEventListener('portfolio-language-change',()=>scramble(currentPair()));
   setInterval(() => {
     if (document.hidden) return;
     index = (index + 1) % phrases.length;
     if (progressBar) progressBar.dataset.slide = String(index);
-    scramble(phrases[index]);
+    scramble(currentPair());
   }, 4850);
 })();
 
@@ -394,7 +409,10 @@ const translations={en:{write:'instant Telegram',years:'YEARS<br>OF EXPERIENCE',
 // v59: reveal the About headline with the same cipher-like character effect as hero.
 (() => {
  const el=document.querySelector('.about-scramble');if(!el)return;
- const original='Design with purpose.';
+ const originalEnglish='DESIGN WITH PURPOSE.';
+ const originalUkrainian='ДИЗАЙН ЗІ ЗМІСТОМ.';
+ let original=document.documentElement.lang==='uk'?originalUkrainian:originalEnglish;
+ document.addEventListener('portfolio-language-change',()=>{original=document.documentElement.lang==='uk'?originalUkrainian:originalEnglish;el.textContent=original;el.setAttribute('aria-label',original);});
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%&*';
  let played=false;
@@ -412,4 +430,82 @@ const translations={en:{write:'instant Telegram',years:'YEARS<br>OF EXPERIENCE',
    }
    requestAnimationFrame(frame);
  },{threshold:.25});observer.observe(el);
+})();
+
+/* v70: measure pill geometry instead of relying on viewport breakpoints. */
+(() => {
+  const group=document.querySelector('.work-intro-left .tags');
+  const column=document.querySelector('.work-intro-left');
+  if(!group||!column||!('ResizeObserver' in window))return;
+  const fit=()=>{
+    if(window.innerWidth<=760){group.style.removeProperty('--pill-fit-scale');return;}
+    const pills=[...group.children];
+    const naturalRight=Math.max(540,...pills.map(p=>p.offsetLeft+p.offsetWidth+26));
+    const available=Math.max(1,column.clientWidth-60);
+    group.style.setProperty('--pill-fit-scale',String(Math.min(1,available/naturalRight)));
+  };
+  new ResizeObserver(fit).observe(column);
+  window.addEventListener('load',fit,{once:true});
+  document.fonts?.ready.then(fit);
+  fit();
+})();
+
+/* v71: mark the initial pill cascade complete so pointer leave cannot restart it. */
+(() => {
+  const group=document.querySelector('.work-intro .tags');
+  if(!group)return;
+  const last=group.lastElementChild;
+  if(!last)return;
+  last.addEventListener('animationend',event=>{
+    if(event.target===last && event.animationName==='service-pill-drop'){
+      group.classList.add('is-settled');
+    }
+  });
+})();
+
+/* About stats: daily experience count and playful never-counted project counter. */
+(() => {
+ const days=document.getElementById('experience-days');
+ const projects=document.getElementById('project-random-count');
+ if(!days&&!projects)return;
+ // 5478 days on 2026-11-04; UTC calendar dates avoid DST drift.
+ const baseline=Date.UTC(2026,10,4),dayMs=86400000;
+ const updateDays=()=>{
+  if(!days)return;
+  const now=new Date();
+  const today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  days.textContent=String(5478+Math.floor((today-baseline)/dayMs));
+ };
+ updateDays();
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateDays()});
+ window.addEventListener('focus',updateDays);
+ if(!projects)return;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let value=350,direction=1,last=0,hold=0,raf=0,visible=false,speed=140,nextSpeedChange=0;
+ let questionIndex=0,nextQuestionShift=0,nextSpecial=0,specialUntil=0;
+ const animate=now=>{
+  if(!visible||document.hidden||reduced.matches){raf=0;return;}
+  if(!last)last=now;
+  const delta=Math.min(now-last,100);last=now;
+  if(now>=hold){
+   if(now>=nextSpeedChange){speed=45+Math.random()*330;nextSpeedChange=now+350+Math.random()*1050;}
+   value+=direction*speed*delta/1000;
+   if(value>=500){value=500;direction=-1;hold=now+100+Math.random()*400;}
+   if(value<=200){value=200;direction=1;hold=now+100+Math.random()*400;}
+   if(now>=nextQuestionShift){questionIndex=(questionIndex+1)%3;nextQuestionShift=now+800;}
+   const digits=String(Math.round(value)).split("");
+   digits[questionIndex]="?";
+   if(!nextSpecial)nextSpecial=now+6000;
+   if(now>=nextSpecial){specialUntil=now+1200;nextSpecial=now+8000+Math.random()*3000;}
+   const specialRemaining=specialUntil-now;
+   projects.textContent=specialRemaining>600?"500":specialRemaining>0?"???":digits.join("");
+  }
+  raf=requestAnimationFrame(animate);
+ };
+ const start=()=>{if(!visible||document.hidden||reduced.matches||raf)return;last=0;raf=requestAnimationFrame(animate)};
+ const stop=()=>{cancelAnimationFrame(raf);raf=0;last=0};
+ if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)start();else stop()},{threshold:.1}).observe(projects);
+ else{visible=true;start()}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start()});
+ reduced.addEventListener?.('change',()=>{if(reduced.matches)stop();else start()});
 })();

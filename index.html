@@ -6,23 +6,13 @@
   <meta name="theme-color" content="#ffffff" />
   <meta name="description" content="Oleksiy Chepalyga — graphic and web designer. Branding, websites, digital products and creative concepts." />
   <title>Oleksiy Chepalyga — Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="fav_chepa.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script src="main.js" defer></script>
-  <script>
-    // Keep the homepage limited to the first ten projects; All Works remains unrestricted.
-    document.addEventListener('DOMContentLoaded', () => {
-      const grid = document.getElementById('home-projects-grid');
-      if (!grid) return;
-      Array.from(grid.children)
-        .filter((child) => child.classList.contains('project-card'))
-        .slice(10)
-        .forEach((card) => card.remove());
-    });
-  </script>
-
+  <script src="translations.js" defer></script>
 </head>
 <body>
   <div class="site-shell">
@@ -32,7 +22,7 @@
         <a href="#about">About</a><a href="#work" class="is-current">Work</a><a href="#services">Services</a><a href="#history">History</a><a href="#contact">Contact</a>
       </nav>
       <div class="language" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">En</button><span>/</span><button type="button" data-lang="uk" aria-pressed="false">Ukr</button></div>
-      <a class="header-cta" href="#contact"><span class="telegram-icon" aria-hidden="true"><img src="TG_black.svg" alt=""></span><span data-i18n="write">Write to me now</span></a>
+      <a class="header-cta" href="https://t.me/alekseychepaliga" target="_blank" rel="noopener noreferrer"><span class="telegram-icon" aria-hidden="true"><img src="TG_black.svg" alt=""></span><span data-i18n="write">Instant contact</span></a>
       <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
     </header>
     <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
@@ -59,37 +49,26 @@
       </section>
       <div class="work-section-marker"><span class="section-label">[ 02 ]  WORK</span></div>
       <section class="projects" aria-label="Portfolio projects">
-        <div class="projects-grid" id="home-projects-grid">
-          <article class="project-card project-card--wide project-card--featured" aria-label="Youmatched promo landing project">
-            <img class="project-image" src="youmatched-cover.png" alt="Youmatched promotional landing — illustrated cards and rider" loading="lazy">
+        <div class="projects-grid">
+          <article class="project-card project-card--wide project-card--featured" aria-label="Youngbodies branding project">
+            <a class="case-card-link" href="youngbodies.html" aria-label="View Youngbodies project"><img class="project-image" src="youngbodies-preview.webp" alt="Youngbodies — branded metal water bottle" loading="lazy">
             
-            <div class="project-details"><h3>Youmatched promo landing</h3><div class="project-tags"><span>Branding</span><span>UI/UX</span><span>Graphic design</span><span>AI tools</span></div></div>
-          </article>
-          <article class="project-card project-card--narrow project-card--featured" aria-label="Brand identity project">
-            <img class="project-image" src="project-02-cover.png" alt="Embroidered red insignia on military camouflage uniform" loading="lazy">
-            <div class="project-details"><h3>Brand identity</h3><div class="project-tags"><span>Logo</span><span>Graphic design</span><span>UI/UX</span></div></div>
-          </article>
-          <article class="project-card project-card--half project-card--featured " aria-label="Preview: Creative direction"><img class="project-image" src="project-03-preview.png" alt="Temporary project preview" loading="lazy"><div class="project-details"><h3>Creative direction</h3><div class="project-tags"><span>Art Direction</span><span>Campaigns</span><span>Key Visuals</span></div></div></article>
-          <article class="project-card project-card--half project-card--featured " aria-label="Preview: Digital experiences"><img class="project-image" src="project-04-preview.png" alt="Temporary project preview" loading="lazy"><div class="project-details"><h3>Digital experiences</h3><div class="project-tags"><span>Web Design</span><span>UI/UX</span><span>Development</span></div></div></article>
-          <article class="project-card project-card--narrow project-card--featured " aria-label="Preview: Identity systems"><img class="project-image" src="project-05-preview.png" alt="Temporary project preview" loading="lazy"><div class="project-details"><h3>Identity systems</h3><div class="project-tags"><span>Branding</span><span>Logo</span><span>Packaging</span></div></div></article>
-          <article class="project-card project-card--wide project-card--featured " aria-label="Preview: Visual storytelling"><img class="project-image" src="project-06-preview.png" alt="Temporary project preview" loading="lazy"><div class="project-details"><h3>Visual storytelling</h3><div class="project-tags"><span>Graphic Design</span><span>Motion</span><span>Art Direction</span></div></div></article>
-          <article class="project-card project-card--wide project-card--featured" aria-label="Preview: Project 07"><img class="project-image" src="project-07-preview.png" alt="Project 07 preview — colorful product packaging" loading="lazy">
-            <div class="project-details"><h3>New project</h3><div class="project-tags"><span>Details soon</span></div></div>
-          </article>
-          <article class="project-card project-card--narrow project-card--placeholder new-work-placeholder" aria-label="Future project 08">
-            <div class="new-work-placeholder-label">PROJECT 08 / COMING SOON</div>
-            <div class="project-details"><h3>New project</h3><div class="project-tags"><span>Details soon</span></div></div>
-          </article>
-          <article class="project-card project-card--half project-card--placeholder new-work-placeholder" aria-label="Future project 09">
-            <div class="new-work-placeholder-label">PROJECT 09 / COMING SOON</div>
-            <div class="project-details"><h3>New project</h3><div class="project-tags"><span>Details soon</span></div></div>
-          </article>
-          <article class="project-card project-card--half project-card--placeholder new-work-placeholder" aria-label="Future project 10">
-            <div class="new-work-placeholder-label">PROJECT 10 / COMING SOON</div>
-            <div class="project-details"><h3>New project</h3><div class="project-tags"><span>Details soon</span></div></div>
-          </article>
-        </div>
-        <a class="all-works-link" href="portfolio.html">VIEW ALL WORKS <span aria-hidden="true">↗</span></a>
+            <div class="project-details"><h3>Youngbodies</h3><div class="project-tags"><span>Branding</span><span>Logo</span></div></div>
+          </a></article>
+          <article class="project-card project-card--narrow project-card--featured" aria-label="Drinkwell branding project"><a class="case-card-link" href="drinkwell.html" aria-label="View Drinkwell project"><img class="project-image" src="DRNKWLL.png" alt="Drinkwell project preview" loading="lazy"><div class="project-details"><h3>Drinkwell</h3><div class="project-tags"><span>Logo</span><span>Branding</span><span>Naming</span><span>Adverts</span></div></div></a></article>
+          <article class="project-card project-card--half project-card--featured" aria-label="Introduct branding project"><a class="case-card-link" href="introduct.html" aria-label="View Introduct project"><span class="project-awards" aria-label="Behance awards"><img src="ID.svg" alt="Behance Interaction Design award" loading="lazy"><img src="GR.svg" alt="Behance Graphic Design award" loading="lazy"></span><img class="project-image" src="YB1.png" alt="Introduct project preview" loading="lazy"><div class="project-details"><h3>Introduct</h3><div class="project-tags"><span>Logo</span><span>Branding</span></div></div></a></article>
+          <article class="project-card project-card--half project-card--featured " aria-label="Crypton branding project"><a class="case-card-link" href="crypton.html" aria-label="View Crypton project"><img class="project-image" src="crypton.png?v=c1ffc251" alt="Crypton project preview" loading="lazy"><div class="project-details"><h3>Crypton</h3><div class="project-tags"><span>Logo</span><span>Branding</span><span>UI/UX</span></div></div></a></article>
+          <article class="project-card project-card--narrow project-card--featured " aria-label="OMG! Space branding project"><a class="case-card-link" href="omg-space.html" aria-label="View OMG! Space project"><span class="project-awards" aria-label="Behance awards"><img src="ID.svg" alt="Behance Interaction Design award" loading="lazy"><img src="GR.svg" alt="Behance Graphic Design award" loading="lazy"></span><img class="project-image" src="OMG_Pre.png" alt="OMG! Space neon green sign with black logo" loading="lazy"><div class="project-details"><h3>OMG! Space</h3><div class="project-tags"><span>Logo</span><span>Branding</span></div></div></a></article>
+          <article class="project-card project-card--wide project-card--featured " aria-label="Bitkoin Akademie branding project"><a class="case-card-link" href="bitkoin-akademie.html" aria-label="View Bitkoin Akademie project"><img class="project-image" src="BA_pre.png" alt="Bitkoin Akademie brand identity on colorful printed cards" loading="lazy"><div class="project-details"><h3>Bitkoin Akademie</h3><div class="project-tags"><span>Logo</span><span>Branding</span><span>UI/UX</span></div></div></a></article>
+          <article class="project-card project-card--wide project-card--featured" aria-label="United Barge Co branding project"><a class="case-card-link" href="united-barge-co.html" aria-label="View United Barge Co project"><span class="project-awards" aria-label="Behance awards"><img src="GR.svg" alt="Behance Graphic Design award" loading="lazy"><img src="AI.svg" alt="Behance Adobe Illustrator award" loading="lazy"></span><img class="project-image" src="Barge_pre.png" alt="United Barge Co visual identity on stickers by a riverside barge" loading="lazy"><div class="project-details"><h3>United Barge Co</h3><div class="project-tags"><span>Logo</span><span>Branding</span></div></div></a></article>
+          <article class="project-card project-card--narrow project-card--featured" aria-label="OK Fun branding and UI/UX project"><a class="case-card-link" href="ok-fun.html" aria-label="View OK Fun project">
+            <img class="project-image" src="okfun-preview.png" alt="OK Fun cartoon leopard mascot in a green jacket" loading="lazy">
+            <div class="project-details"><h3>OK Fun</h3><div class="project-tags"><span>Branding</span><span>Adverts &amp; Banners</span><span>AI design</span><span>UI/UX</span></div></div>
+          </a></article>
+          <article class="project-card project-card--half project-card--featured" aria-label="Stock branding project"><a class="case-card-link" href="stock.html" aria-label="View Stock project"><img class="project-image" src="pre.png" alt="Stock project preview" loading="lazy"><div class="project-details"><h3>Stock</h3><div class="project-tags"><span>Branding</span><span>Logo</span><span>UI/UX</span><span>Art Direction</span></div></div></a></article>
+          <article class="project-card project-card--half project-card--featured" aria-label="ABSOLEM branding and packaging project"><a class="case-card-link" href="absolem.html" aria-label="View ABSOLEM project"><img class="project-image" src="absolem.png" alt="ABSOLEM pistachio cream packaging" loading="lazy"><div class="project-details"><h3>Absolem</h3><div class="project-tags"><span>Logo</span><span>Branding</span><span>Packaging</span><span>Adverts</span></div></div></a></article>
+          </div>
+        <a class="all-works-link" href="portfolio.html">VIEW ALL WORKS <span class="all-works-count" data-project-count aria-label="Total projects">[ 09 ]</span> <span aria-hidden="true">↗</span></a>
       </section>
       <section class="services-section" id="services" aria-label="Services"><div class="services-heading"><span class="section-label services-label">[ 03 ]  SERVICES</span></div><div class="services-grid"><article class="service-item"><div class="service-index">01</div><h3><span class="service-title-line">Graphic</span><span class="service-title-line">Design</span></h3><p>Brand Identity<br>Packaging Design<br>Print & Merchandise<br>Social Media Design</p></article><article class="service-item"><div class="service-index">02</div><h3><span class="service-title-line">Web</span><span class="service-title-line">Design</span></h3><p>Landing Pages<br>Promo Websites<br>UI/UX Design<br>No-Code Development</p></article><article class="service-item"><div class="service-index">03</div><h3><span class="service-title-line">Adwerts</span><span class="service-title-line">Solutions</span></h3><p>Creative Campaigns<br>Key Visuals<br>Digital Advertising<br>Campaign Concepts</p></article><article class="service-item"><div class="service-index">04</div><h3><span class="service-title-line">Creative</span><span class="service-title-line">Direction</span></h3><p>Creative Concepts<br>Art Direction<br>Visual Storytelling<br>Concept Presentations</p></article></div></section>
 
@@ -99,62 +78,72 @@
           
           <div class="about-copy">
             
-            <h2 id="about-detail-title" class="about-scramble" aria-label="Design with purpose.">Design with purpose.</h2>
+            <h2 id="about-detail-title" class="about-scramble" aria-label="DESIGN WITH PURPOSE.">DESIGN WITH PURPOSE.</h2>
             <p>I'm a graphic designer with 15+ years of experience creating visual identities, digital products and creative systems for brands around the world.</p>
             <p>I've worked in studios, companies, and as a freelancer. I've seen all sides of the industry, but one thing hasn't changed — I still love what I do, work hard, and care about delivering great results.</p>
 
           </div>
         </div>
             <div class="about-stats">
-              <div><strong class="about-count" data-target="15">15+</strong><small>YEARS EXPERIENCE</small></div>
-              <div><strong class="about-count" data-target="50">50+</strong><small>PROJECTS COMPLETED</small></div>
-              <div><strong class="about-count" data-target="30">30+</strong><small>BRANDS COLLABORATED</small></div>
-              <div><strong>UKRAINE</strong><small>BASED</small></div>
+              <div><strong id="experience-days">5478</strong><small>DAYS OF EXPERIENCE</small></div>
+              <div><strong id="project-random-count" aria-label="Projects: never counted them">350</strong><small>PROJECTS / NEVER COUNTED THEM</small></div>
+              <div><strong>A LOT</strong><small>OF BRANDS BUT I'M STILL WAITING FOR YOURS</small></div>
+              <div><strong>UKRAINE</strong><small>ODESA / BASED</small></div>
             </div>
       </section>
             <section class="testimonials-section" id="testimonials" aria-label="Testimonials">
         <div class="testimonials-head"><span class="section-label">[ 05 ]  TESTIMONIALS</span></div>
         <div class="testimonials-viewport" tabindex="0" aria-label="Recommendations carousel">
           <div class="testimonials-track">
-            <article class="testimonial-card" aria-label="Testimonial placeholder 01">
-              <p class="testimonial-placeholder">“Recommendation coming soon.”</p>
-              <div class="testimonial-person"><div class="testimonial-avatar" aria-hidden="true"></div><div class="testimonial-info"><strong>NAME SURNAME</strong><span>ROLE / COMPANY</span></div><div class="testimonial-company-logo" aria-label="Company logo placeholder"></div></div>
-            </article><article class="testimonial-card" aria-label="Testimonial placeholder 02">
-              <p class="testimonial-placeholder">“Recommendation coming soon.”</p>
-              <div class="testimonial-person"><div class="testimonial-avatar" aria-hidden="true"></div><div class="testimonial-info"><strong>NAME SURNAME</strong><span>ROLE / COMPANY</span></div><div class="testimonial-company-logo" aria-label="Company logo placeholder"></div></div>
-            </article><article class="testimonial-card" aria-label="Testimonial placeholder 03">
-              <p class="testimonial-placeholder">“Recommendation coming soon.”</p>
-              <div class="testimonial-person"><div class="testimonial-avatar" aria-hidden="true"></div><div class="testimonial-info"><strong>NAME SURNAME</strong><span>ROLE / COMPANY</span></div><div class="testimonial-company-logo" aria-label="Company logo placeholder"></div></div>
-            </article><article class="testimonial-card" aria-label="Testimonial placeholder 04">
-              <p class="testimonial-placeholder">“Recommendation coming soon.”</p>
-              <div class="testimonial-person"><div class="testimonial-avatar" aria-hidden="true"></div><div class="testimonial-info"><strong>NAME SURNAME</strong><span>ROLE / COMPANY</span></div><div class="testimonial-company-logo" aria-label="Company logo placeholder"></div></div>
-            </article><article class="testimonial-card" aria-label="Testimonial placeholder 05">
-              <p class="testimonial-placeholder">“Recommendation coming soon.”</p>
-              <div class="testimonial-person"><div class="testimonial-avatar" aria-hidden="true"></div><div class="testimonial-info"><strong>NAME SURNAME</strong><span>ROLE / COMPANY</span></div><div class="testimonial-company-logo" aria-label="Company logo placeholder"></div></div>
-            </article><article class="testimonial-card" aria-label="Testimonial placeholder 06">
-              <p class="testimonial-placeholder">“Recommendation coming soon.”</p>
-              <div class="testimonial-person"><div class="testimonial-avatar" aria-hidden="true"></div><div class="testimonial-info"><strong>NAME SURNAME</strong><span>ROLE / COMPANY</span></div><div class="testimonial-company-logo" aria-label="Company logo placeholder"></div></div>
-            </article>
+            <article class="testimonial-card" aria-label="Kolir agency testimonial">
+              <p class="testimonial-placeholder">Over four years of working together, we've been through a lot, but one thing's for sure — it was never boring :) I've always appreciated his creativity, unconventional approach to challenges, and ability to find interesting solutions even when everything seemed obvious. And, of course, bonus points for the endless conversations about Japanese cars. It was awesome working together, and I'd happily do it again!</p>
+              <div class="testimonial-person"><div class="testimonial-avatar" aria-hidden="true"><img src="Lymarchuk.png" alt=""></div><div class="testimonial-info"><strong>Oleksander Lymarchuk</strong><span>CEO / Kolir agency</span></div><div class="testimonial-company-logo" aria-label="Kolir agency logo"><img src="Kolir%20agency.svg" alt="Kolir agency"></div></div>
+            </article><article class="testimonial-card" aria-label="Vlad Bahatskyi testimonial">
+              <p class="testimonial-placeholder">We worked together when the company was just starting to gain momentum. We argued a lot, sometimes even a little too much :) There were times when communication caused friction, but his creativity and unconventional solutions always outweighed our disagreements. And when we saw the final result, it was clear — all those arguments and frayed nerves had been worth it!</p>
+              <div class="testimonial-person"><div class="testimonial-avatar" aria-hidden="true"><img src="Vlad%20Valmax.png" alt=""></div><div class="testimonial-info"><strong>Vlad Bahatskyi</strong><span>FOUNDER &amp; CEO / Valmax</span></div><div class="testimonial-company-logo" aria-label="Valmax logo"><img src="Valmax_logo.svg" alt="Valmax"></div></div>
+            </article><article class="testimonial-card" aria-label="Kyrylo Soliar testimonial">
+              <p class="testimonial-placeholder">After years of working together, I can say that creativity and unconventional thinking are definitely among his strengths. Of course, I'd love to see the same level of involvement in every task, but there's a catch. If a project genuinely interests him, you can be sure the result will exceed expectations. And that's hard to argue with.</p>
+              <div class="testimonial-person"><div class="testimonial-avatar" aria-hidden="true"><img src="Soliar.png" alt=""></div><div class="testimonial-info"><strong>Kyrylo Soliar</strong><span>FOUNDER &amp; CEO / Solar Digital</span></div><div class="testimonial-company-logo" aria-label="Solar Digital logo"><img src="Solardigital_logo.svg" alt="Solar Digital"></div></div>
+            </article><article class="testimonial-card" aria-label="Arsen Berezovsky testimonial"><p class="testimonial-placeholder">I worked with Oleksiy at Clickable a couple of years ago. When I moved on to new opportunities, I immediately knew he was the right person to take over my responsibilities. Speed, unconventional thinking, and a drive to make something out of the box — that's Oleksiy.</p><div class="testimonial-person"><div class="testimonial-avatar" aria-hidden="true"><img src="Arsen%20Berezovsky.png" alt=""></div><div class="testimonial-info"><strong>Arsen Berezovsky</strong><span>Figmatica</span></div><div class="testimonial-company-logo" aria-label="Figmatica logo"><img src="Figmatica.svg" alt="Figmatica"></div></div></article>
+<article class="testimonial-card" aria-label="Daniel Branton testimonial"><p class="testimonial-placeholder">Back in 2016, I dreamed of starting my own design studio. I did everything I could to convince Oleksiy to work with me, and those were amazing times. I can't think of a challenge he couldn't handle — maybe not immediately, maybe after some heated discussions, but the result was always top-notch! Unfortunately, our paths diverged, but I always know where to find a great designer!</p><div class="testimonial-person"><div class="testimonial-avatar" aria-hidden="true"><img src="Daniel_Branton.png" alt=""></div><div class="testimonial-info"><strong>Daniel Branton</strong><span>Daniel Branton</span></div><div class="testimonial-company-logo" aria-label="Daniel Branton logo"><img src="DB_LOGO.svg" alt="Daniel Branton"></div></div></article>
+<article class="testimonial-card" aria-label="Olga Shevchenko testimonial"><p class="testimonial-placeholder">As the organizer of the 2Hours Design Battle, I still remember how Oleksiy casually won the Odesa qualifier, smashed champagne glasses, and then took a well-deserved bronze at the 2019 national final in Kyiv. And as he himself said, he wasn't even trying that hard. That says a lot about his skill and character. Designers like that are rare these days.</p><div class="testimonial-person"><div class="testimonial-avatar" aria-hidden="true"><img src="Shevchenko_olga.png" alt=""></div><div class="testimonial-info"><strong>Olga Shevchenko</strong><span>Vintage</span></div><div class="testimonial-company-logo" aria-label="Vintage logo"><img src="Vintage_VP.png" alt="Vintage"></div></div></article>
+<article class="testimonial-card" aria-label="Oleksiy Lukashevich testimonial"><p class="testimonial-placeholder">I worked with Oleksiy for six years. During that time, I was reminded again and again that he's a top specialist, even if he can be a little lazy sometimes. That doesn't stop him from delivering 110% with an incredible level of creativity. The more interesting the challenge, the better the result.</p><div class="testimonial-person"><div class="testimonial-avatar" aria-hidden="true"><img src="Lukashevich_Oleksiy.png" alt=""></div><div class="testimonial-info"><strong>Oleksiy Lukashevich</strong><span>Clickable</span></div><div class="testimonial-company-logo" aria-label="Clickable logo"><img src="Click_logo.svg" alt="Clickable"></div></div></article>
           </div>
         </div>
-        <div class="testimonials-controls"><div class="testimonials-progress" role="group" aria-label="Choose carousel position"></div><span class="testimonials-count">01 / 06</span><button class="testimonials-prev" type="button" aria-label="Previous reviews">←</button><button class="testimonials-next" type="button" aria-label="Next reviews">→</button></div>
+        <div class="testimonials-controls"><div class="testimonials-progress" role="group" aria-label="Choose carousel position"></div><span class="testimonials-count">01 / 07</span><button class="testimonials-prev" type="button" aria-label="Previous reviews">←</button><button class="testimonials-next" type="button" aria-label="Next reviews">→</button></div>
       </section>
       <section class="contact-section" id="contact" aria-labelledby="contact-title">
         <div class="contact-inner">
           <div class="editorial-label">[ 06 ]  LET'S WORK TOGETHER</div>
           <div class="contact-video-placeholder" aria-hidden="true"><video class="contact-decorative-video" muted loop playsinline preload="metadata" disablepictureinpicture><source src="contact-decorative.mp4" type="video/mp4"></video></div>
           <div class="contact-main">
-            <h2 id="contact-title">Let's create<br>something great.</h2>
-            <div class="contact-intro"><p>Have a project in mind or just want to say hi?<br>I'm always open to new opportunities and interesting collaborations.</p><a href="mailto:hello@portfolio.design">GET IN TOUCH <span aria-hidden="true">↗</span></a></div>
+            <h2 id="contact-title" class="contact-rotating-title"><span class="contact-title-fixed">Let's create</span><span class="contact-title-second"><span class="contact-title-fixed">something</span> <span class="contact-word-slot" aria-live="off"><span class="contact-word is-active">beautiful.</span></span></span></h2>
+            <div class="contact-intro"><p>Have a project in mind or just want to say hi?<br>I'm always open to new opportunities and interesting collaborations.</p><a class="contact-email" href="mailto:alekseychepaliga@gmail.com">alekseychepaliga@gmail.com</a><p class="contact-telegram-label">Or fast contact by telegram:</p><a class="contact-telegram-button" href="https://t.me/alekseychepaliga" target="_blank" rel="noopener noreferrer"><span class="telegram-icon" aria-hidden="true"><img src="TG_black.svg" alt=""></span>Instant contact</a></div>
           </div>
           <div class="contact-footer">
-            <a href="mailto:hello@portfolio.design">WRITE TO ME</a>
-            <div class="social-placeholders"><span tabindex="0">BEHANCE</span><span tabindex="0">INSTAGRAM</span><span tabindex="0">LINKEDIN</span><span tabindex="0">DRIBBBLE</span></div>
+            <a href="mailto:alekseychepaliga@gmail.com">WRITE TO ME</a>
+            <div class="social-placeholders"><a href="https://www.behance.net/alekseychepalyga" target="_blank" rel="noopener noreferrer">BEHANCE</a><a href="https://www.linkedin.com/in/chepalyga-aleksey-75739495/" target="_blank" rel="noopener noreferrer">LINKEDIN</a><a href="https://dribbble.com/alekseychepalyga" target="_blank" rel="noopener noreferrer">DRIBBBLE</a></div>
             <span>© 2026</span>
           </div>
         </div>
       </section>
     </main>
   </div>
+<script>
+(() => {
+  const counters = document.querySelectorAll('[data-project-count]');
+  if (!counters.length) return;
+  const countProjects = (doc) => doc.querySelectorAll('.projects-grid .project-card:not(.project-card--placeholder)').length;
+  const render = (count) => {
+    const value = String(count).padStart(2, '0');
+    counters.forEach(el => { el.textContent = '[ ' + value + ' ]'; });
+  };
+  render(countProjects(document));
+  fetch('portfolio.html', { cache: 'no-store' })
+    .then(response => { if (!response.ok) throw new Error('Portfolio unavailable'); return response.text(); })
+    .then(html => render(countProjects(new DOMParser().parseFromString(html, 'text/html'))))
+    .catch(() => {});
+})();
+</script><script src="contact-rotation.js" defer></script>
 </body>
 </html>
