@@ -297,34 +297,79 @@ window.translations={en:{write:'Instant contact',years:'YEARS<br>OF EXPERIENCE',
  observer.observe(section);
 })();
 
-// v38 — ten placeholder recommendations, four/two/one visible depending on width.
+// Circular testimonial carousel: every review gets its own indicator position.
 (() => {
  const section=document.querySelector('.testimonials-section');
  if(!section)return;
  const viewport=section.querySelector('.testimonials-viewport');
  const track=section.querySelector('.testimonials-track');
- const cards=[...section.querySelectorAll('.testimonial-card')];
+ const cards=[...track.querySelectorAll('.testimonial-card')];
  const progress=section.querySelector('.testimonials-progress');
  const count=section.querySelector('.testimonials-count');
- let index=0, visible=4, max=0, startX=null;
+ if(!cards.length)return;
+ let index=0,visible=4,physical=0,startX=null;
+ let clones=[];
  const dots=cards.map((_,i)=>{
-  const b=document.createElement('button');b.type='button';
-  b.setAttribute('aria-label',`Go to review ${i+1}`);
-  b.addEventListener('click',()=>go(Math.min(i,max)));
-  progress.appendChild(b);return b;
+  const button=document.createElement('button');
+  button.type='button';
+  button.setAttribute('aria-label',`Go to review ${i+1}`);
+  button.addEventListener('click',()=>go(i));
+  progress.appendChild(button);
+  return button;
  });
- function measure(){
-  visible=window.innerWidth<=600?1:window.innerWidth<=900?2:4;
-  max=cards.length-visible;go(Math.min(index,max));
+ function step(){
+  return cards[0].getBoundingClientRect().width+(parseFloat(getComputedStyle(track).gap)||0);
  }
- function go(next){
-  index=Math.max(0,Math.min(max,next));
-  const gap=parseFloat(getComputedStyle(track).gap)||0;
-  const step=cards[0].getBoundingClientRect().width+gap;
-  track.style.transform=`translate3d(${-index*step}px,0,0)`;
-  dots.forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));
+ function move(animate=true){
+  track.style.transition=animate?'':'none';
+  track.style.transform=`translate3d(${-physical*step()}px,0,0)`;
+  if(!animate){
+   // Force the nonanimated reposition before restoring the CSS transition.
+   void track.offsetWidth;
+   track.style.transition='';
+  }
+ }
+ function update(){
+  dots.forEach((button,i)=>button.setAttribute('aria-current',String(i===index)));
   count.textContent=`${String(index+1).padStart(2,'0')} / ${String(cards.length).padStart(2,'0')}`;
  }
+ function measure(){
+  const nextVisible=window.innerWidth<=600?1:window.innerWidth<=900?2:4;
+  if(nextVisible!==visible||!clones.length){
+   clones.forEach(el=>el.remove());
+   clones=[];
+   visible=nextVisible;
+   const cloneCount=Math.min(visible,cards.length);
+   const before=cards.slice(-cloneCount).map(card=>card.cloneNode(true));
+   const after=cards.slice(0,cloneCount).map(card=>card.cloneNode(true));
+   before.forEach(card=>{card.setAttribute('aria-hidden','true');card.inert=true});
+   track.prepend(...before);
+   after.forEach(card=>{card.setAttribute('aria-hidden','true');card.inert=true;track.appendChild(card)});
+   clones=[...before,...after];
+  }
+  physical=Math.min(visible,cards.length)+index;
+  move(false);
+  update();
+ }
+ function go(next){
+  const total=cards.length;
+  if(next===index+1){index=(index+1)%total;physical++}
+  else if(next===index-1){index=(index-1+total)%total;physical--}
+  else{
+   index=((next%total)+total)%total;
+   physical=Math.min(visible,total)+index;
+  }
+  move();
+  update();
+ }
+ track.addEventListener('transitionend',event=>{
+  if(event.target!==track||event.propertyName!=='transform')return;
+  const offset=Math.min(visible,cards.length);
+  if(physical>=offset+cards.length||physical<offset){
+   physical=offset+index;
+   move(false);
+  }
+ });
  section.querySelector('.testimonials-prev').addEventListener('click',()=>go(index-1));
  section.querySelector('.testimonials-next').addEventListener('click',()=>go(index+1));
  viewport.addEventListener('touchstart',e=>{startX=e.touches[0].clientX},{passive:true});
