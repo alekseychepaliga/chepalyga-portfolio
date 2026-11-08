@@ -342,7 +342,8 @@ window.translations={en:{write:'Instant contact',years:'YEARS<br>OF EXPERIENCE',
    const cloneCount=Math.min(visible,cards.length);
    const before=cards.slice(-cloneCount).map(card=>card.cloneNode(true));
    const after=cards.slice(0,cloneCount).map(card=>card.cloneNode(true));
-   before.forEach(card=>{card.setAttribute('aria-hidden','true');card.inert=true;track.insertBefore(card,track.firstChild)});
+   before.forEach(card=>{card.setAttribute('aria-hidden','true');card.inert=true});
+   track.prepend(...before);
    after.forEach(card=>{card.setAttribute('aria-hidden','true');card.inert=true;track.appendChild(card)});
    clones=[...before,...after];
   }
