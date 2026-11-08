@@ -384,6 +384,15 @@ window.translations={en:{write:'Instant contact',years:'YEARS<br>OF EXPERIENCE',
   if(e.key==='ArrowLeft'){go(index-1);e.preventDefault()}
  });
  window.addEventListener('resize',measure,{passive:true});
+ // Cloned cards are not part of the translation dictionary's original DOM nodes.
+ // Recreate them after the source cards have been translated.
+ document.addEventListener('portfolio:languagechange',()=>{
+  clones.forEach(card=>card.remove());
+  clones=[];
+  measure();
+  dots.forEach((button,i)=>button.setAttribute('aria-label',
+   document.documentElement.lang==='uk'?`Перейти до відгуку ${i+1}`:`Go to review ${i+1}`));
+ });
  measure();
 })();
 
