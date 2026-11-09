@@ -1152,3 +1152,7 @@ body{overflow-x:clip}
 .contact-intro .contact-telegram-button .telegram-icon,.contact-intro .contact-telegram-button:hover .telegram-icon,.contact-intro .contact-telegram-button:focus-visible .telegram-icon{background:transparent!important;color:inherit!important;transform:none!important;overflow:visible;flex:none}
 .contact-intro .contact-telegram-button .telegram-icon img{content:url('TG_white.svg');filter:none!important;transform:none!important}
 .contact-intro .contact-telegram-button:hover .telegram-icon img,.contact-intro .contact-telegram-button:focus-visible .telegram-icon img{content:url('TG_black.svg');filter:none!important}
+
+/* Publik and Voyager: consistent 20px spacing between gallery media. */
+.case-page .case-gallery--flush.case-gallery--spaced{gap:20px}
+.case-page .case-gallery--flush.case-gallery--spaced>.case-media+.case-media{margin-top:0}
