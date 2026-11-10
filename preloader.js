@@ -30,7 +30,6 @@
  };
  const close=()=>{
    if(closed)return;closed=true;
-   finished=jobs.length;update();
    overlay.classList.add('is-done');
    document.documentElement.classList.remove('chepa-loading');
    setTimeout(()=>overlay.remove(),750);
@@ -38,8 +37,9 @@
  jobs.forEach(job=>Promise.resolve(job).catch(()=>{}).then(()=>{
    if(closed)return;
    finished++;update();
-   if(finished===jobs.length)setTimeout(close,240);
+   if(finished===jobs.length){update();setTimeout(close,240);}
  }));
  // Never block access indefinitely on a broken or stalled media request.
+ // On timeout, leave the actual percentage visible rather than claiming 100%.
  setTimeout(close,8000);
 })();
