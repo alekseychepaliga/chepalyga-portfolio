@@ -1,0 +1,12 @@
+/* Isolated site-entry preloader */
+html.chepa-loading,html.chepa-loading body{overflow:hidden}
+.chepa-preloader{position:fixed;inset:0;z-index:99999;background:#111;color:#fff;display:grid;place-items:center;transition:opacity .65s ease,visibility .65s ease}
+.chepa-preloader.is-done{opacity:0;visibility:hidden;pointer-events:none}
+.chepa-loader-inner{width:min(380px,calc(100vw - 64px));display:flex;flex-direction:column;align-items:center}
+.chepa-loader-face{width:132px;height:132px;object-fit:contain;animation:chepa-face-spin 3s linear infinite;margin-bottom:44px}
+.chepa-loader-number{font-family:Inter,Arial,sans-serif;font-size:clamp(48px,9vw,72px);font-weight:500;line-height:1;letter-spacing:-.06em;font-variant-numeric:tabular-nums;margin-bottom:30px}
+.chepa-loader-track{height:2px;width:100%;background:#424242;overflow:hidden}
+.chepa-loader-fill{height:100%;width:0;background:#fff;transition:width .22s ease}
+.chepa-loader-caption{margin-top:18px;font:500 10px/1.4 Inter,Arial,sans-serif;letter-spacing:.14em;color:#888}
+@keyframes chepa-face-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.chepa-loader-face{animation:none}.chepa-preloader{transition:none}}
