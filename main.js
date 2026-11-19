@@ -463,8 +463,8 @@ window.translations={en:{write:'Instant contact',years:'YEARS<br>OF EXPERIENCE',
 // v59: reveal the About headline with the same cipher-like character effect as hero.
 (() => {
  const el=document.querySelector('.about-scramble');if(!el)return;
- const originalEnglish='DESIGN WITH PURPOSE.';
- const originalUkrainian='ДИЗАЙН ЗІ ЗМІСТОМ.';
+ const originalEnglish='WALKING ON';
+ const originalUkrainian='РУХАЮСЬ ДАЛІ';
  let original=document.documentElement.lang==='uk'?originalUkrainian:originalEnglish;
  document.addEventListener('portfolio-language-change',()=>{original=document.documentElement.lang==='uk'?originalUkrainian:originalEnglish;el.textContent=original;el.setAttribute('aria-label',original);});
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
