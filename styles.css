@@ -1156,3 +1156,6 @@ body{overflow-x:clip}
 /* Publik and Voyager: consistent 20px spacing between gallery media. */
 .case-page .case-gallery--flush.case-gallery--spaced{gap:20px}
 .case-page .case-gallery--flush.case-gallery--spaced>.case-media+.case-media{margin-top:0}
+
+/* Complete the final unpaired Selected Works row without changing mobile layout. */
+@media(min-width:901px){.selected-works-grid > .project-card:last-child:nth-child(odd){grid-column:1 / -1}}
