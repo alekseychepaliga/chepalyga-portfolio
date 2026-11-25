@@ -1159,3 +1159,6 @@ body{overflow-x:clip}
 
 /* Complete the final unpaired Selected Works row without changing mobile layout. */
 @media(min-width:901px){.selected-works-grid > .project-card:last-child:nth-child(odd){grid-column:1 / -1}}
+
+/* Seventh service pill: join the existing cascade and hover separation. */
+.work-intro .tags > span:nth-child(7){left:90px;top:-43px;--tag-angle:8deg;--tag-delay:1170ms;--tag-drop-delay:900ms;--hover-x:8px;--hover-y:-36px}
