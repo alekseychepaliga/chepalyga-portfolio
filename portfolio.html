@@ -15,6 +15,7 @@
             <img class="project-image" src="okfun-preview.png" alt="OK Fun cartoon leopard mascot in a green jacket" loading="lazy">
             <div class="project-details"><h3>OK Fun</h3><div class="project-tags"><span>Branding</span><span>Adverts &amp; Banners</span><span>AI design</span><span>UI/UX</span></div></div>
           </a></article>
+          <article data-year="2025" class="project-card project-card--half project-card--featured" aria-label="Sushi Cat Packaging project"><a class="case-card-link" href="sushi-cat.html" aria-label="View Sushi Cat Packaging project"><img class="project-image" src="Preview_sushi.png" alt="Sushi Cat illustrated packaging" loading="lazy"><div class="project-details"><h3>Sushi Cat Packaging</h3><div class="project-tags"><span>Packaging design</span><span>AI design</span><span>Graphic design</span></div></div></a></article>
           <article data-year="2024" class="project-card project-card--wide project-card--featured" aria-label="Voyager branding project"><a class="case-card-link" href="voyager.html" aria-label="View Voyager project"><img class="project-image" src="voyager_pre.png" alt="Voyager brand identity" loading="lazy"><div class="project-details"><h3>Voyager</h3><div class="project-tags"><span>Logo</span><span>Branding</span></div></div></a></article>
           <article data-year="2024" class="project-card project-card--wide project-card--featured" aria-label="Publik branding project"><a class="case-card-link" href="publik.html" aria-label="View Publik project"><img class="project-image" src="publik_pre.png" alt="Publik brand identity featuring magenta, white and black cubes" loading="lazy"><div class="project-details"><h3>Publik</h3><div class="project-tags"><span>Logo</span><span>Branding</span><span>Adverts</span></div></div></a></article>
           <article data-year="2024" class="project-card project-card--wide project-card--featured" aria-label="Youngbodies branding project">
@@ -76,7 +77,10 @@
   const grid = document.querySelector('.all-works-page .projects-grid');
   const sentinel = document.querySelector('.all-works-load-sentinel');
   if (!grid || !sentinel) return;
-  // Keep newest projects first, including newly added cards with data-year.\n  const cards = Array.from(grid.querySelectorAll(':scope > .project-card'));\n  cards.sort((a,b) => Number(b.dataset.year || 0) - Number(a.dataset.year || 0));\n  cards.forEach(card => grid.appendChild(card));
+  // Keep newest projects first, including newly added cards with data-year.
+  const cards = Array.from(grid.querySelectorAll(':scope > .project-card'));
+  cards.sort((a,b) => Number(b.dataset.year || 0) - Number(a.dataset.year || 0));
+  cards.forEach(card => grid.appendChild(card));
   const batchSize = 6;
   let visible = Math.min(batchSize, cards.length);
   cards.forEach((card, index) => { if (index >= visible) card.hidden = true; });
