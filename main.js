@@ -563,3 +563,50 @@ window.translations={en:{write:'Instant contact',years:'YEARS<br>OF EXPERIENCE',
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start()});
  reduced.addEventListener?.('change',()=>{if(reduced.matches)stop();else start()});
 })();
+
+
+// Homepage work tiles: a subtle downward landing, revealed one visible row at a time.
+(() => {
+  const grid = document.querySelector('.selected-works-grid');
+  if (!grid || !('IntersectionObserver' in window) ||
+      !Element.prototype.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cards = [...grid.querySelectorAll(':scope > .project-card')];
+  const pending = new Set(cards);
+  const animations = new Map();
+  const reveal = (card, delay = 0) => {
+    if (!pending.delete(card)) return;
+    observer.unobserve(card);
+    card.style.removeProperty('opacity');
+    const animation = card.animate([
+      { opacity: 0, transform: 'translateY(-24px)', offset: 0 },
+      { opacity: 1, transform: 'translateY(2px)', offset: .78 },
+      { opacity: 1, transform: 'translateY(0)', offset: 1 }
+    ], { duration: 560, delay, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'backwards' });
+    animations.set(card, animation);
+    animation.onfinish = animation.oncancel = () => animations.delete(card);
+  };
+  const observer = new IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting && pending.has(entry.target))
+      .map(entry => entry.target);
+    const rows = [...new Set(visible.map(card => card.offsetTop))].sort((a,b) => a-b);
+    rows.forEach((top, rowIndex) => {
+      cards.filter(card => pending.has(card) && card.offsetTop === top)
+        .forEach((card, columnIndex) => reveal(card, rowIndex * 130 + columnIndex * 65));
+    });
+  }, { threshold: .08 });
+  cards.forEach(card => {
+    card.style.opacity = '0';
+    observer.observe(card);
+    card.addEventListener('focusin', () => {
+      if (pending.has(card)) reveal(card);
+      animations.get(card)?.finish();
+    });
+  });
+  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', event => {
+    if (!event.matches) return;
+    observer.disconnect();
+    pending.forEach(card => card.style.removeProperty('opacity'));
+    pending.clear();
+    animations.forEach(animation => animation.cancel());
+  });
+})();
