@@ -64,19 +64,19 @@ window.translations={en:{write:'Instant contact',years:'YEARS<br>OF EXPERIENCE',
   const phrasesEnglish = [
     ['YOU THINK IT /', 'I DESIGN IT /'],
     ['making dsgn /', 'since 2011 /'],
-    ['on my own /', 'zero bullshit /'],
+    ['all the way /', 'no bullshit /'],
     ['Your favorite /', 'designer /']
   ];
   const phrasesUkrainian = [
     ['ТИ УЯВЛЯЄШ /', 'Я СТВОРЮЮ /'],
     ['РОБЛЮ ДИЗАЙН /', 'З 2011 РОКУ /'],
-    ['САМ СОБІ /', 'БЕЗ БУЛШІТУ /'],
+    ['ДО КІНЦЯ /', 'БЕЗ БУЛШІТУ /'],
     ['ТВІЙ УЛЮБЛЕНИЙ /', 'ДИЗАЙНЕР /']
   ];
   const phrases = [
     ['YOU THINK IT /', 'I DESIGN IT /'],
     ['making dsgn /', 'since 2011 /'],
-    ['on my own /', 'zero bullshit /'],
+    ['all the way /', 'no bullshit /'],
     ['Your favorite /', 'designer /']
   ];
   const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*+-<>/?!\\|^~=_:;[]{}()§¶∆∑ΩΦΨЖЯΞϟ※⌁⌘⟁⟡⧫◊';
