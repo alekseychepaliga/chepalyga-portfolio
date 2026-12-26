@@ -1,0 +1,12 @@
+# Службові файли, яких не має бути на сайті
+.git
+.github
+.gitignore
+.claude
+.wrangler
+.DS_Store
+.assetsignore
+wrangler.toml
+cloudflare
+node_modules
+optimize_media.py
