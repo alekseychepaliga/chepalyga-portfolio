@@ -3,6 +3,10 @@ name = "chepalyga-portfolio"
 main = "cloudflare/worker.js"
 compatibility_date = "2026-12-03"
 
+# Сайт живе на chepalyga.com, копії на workers.dev не потрібні.
+workers_dev = false
+preview_urls = false
+
 [assets]
 directory = "./"
 binding = "ASSETS"
