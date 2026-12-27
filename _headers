@@ -1,0 +1,7 @@
+# Картинки браузер тримає добу, далі показує збережену й оновлює у фоні.
+# Сторінки, стилі та код перевіряються щоразу, тож правки видно одразу.
+/*.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/*.svg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

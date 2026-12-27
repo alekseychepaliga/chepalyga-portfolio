@@ -12,6 +12,8 @@ export default {
 
     const out = new Headers(asset.headers);
     out.set('Accept-Ranges', 'bytes');
+    // Відео майже не змінюються: добу беремо з кешу, потім оновлюємо у фоні.
+    out.set('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
     const full = () => new Response(asset.body, { status: 200, headers: out });
 
     const ifRange = request.headers.get('If-Range');

@@ -5,12 +5,13 @@
  if(!overlay)return;
  const number=overlay.querySelector('.chepa-loader-number');
  const fill=overlay.querySelector('.chepa-loader-fill');
- const assets=[...document.querySelectorAll('.projects-grid .project-image')].slice(0,4).map(img=>img.currentSrc||img.getAttribute('src'));
- assets.push('portrait-poster.jpg');
- const unique=[...new Set(assets.filter(Boolean))];
- const jobs=unique.map(src=>new Promise(resolve=>{
+ const assets=[...document.querySelectorAll('.projects-grid .project-image')].slice(0,4).map(img=>({src:img.getAttribute('src'),srcset:img.getAttribute('srcset')||'',sizes:img.getAttribute('sizes')||''}));
+ assets.push({src:'portrait-poster.webp',srcset:'',sizes:''});
+ const jobs=assets.filter(asset=>asset.src).map(({src,srcset,sizes})=>new Promise(resolve=>{
    const img=new Image();
    img.onload=img.onerror=resolve;
+   // Same candidate as the page itself, so nothing is downloaded twice.
+   if(srcset){img.sizes=sizes;img.srcset=srcset;}
    img.src=src;
    if(img.complete)resolve();
  }));
