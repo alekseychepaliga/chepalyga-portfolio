@@ -1165,3 +1165,8 @@ body{overflow-x:clip}
 
 /* All Works: the final unpaired card fills its row at the same height. */
 @media(min-width:601px){.all-works-page .projects-grid>.project-card:last-child:nth-child(odd){grid-column:1 / -1;aspect-ratio:3.12/1}}
+
+/* Footer social links: 16px icon before each label. */
+.contact-footer .social-placeholders>a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.contact-footer .social-placeholders>a img{display:block;width:16px;height:16px;flex:none}
+@media(max-width:600px){.contact-footer .social-placeholders{display:grid;grid-template-columns:repeat(2,max-content);gap:16px 32px}}
